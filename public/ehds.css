@@ -391,3 +391,8 @@ details.table-view summary {
 .lines-table td.remark {
   min-width: 200px;
 }
+
+.lines-table tr.st-grouper td {
+  background: #f7f9fb;
+  font-style: italic;
+}

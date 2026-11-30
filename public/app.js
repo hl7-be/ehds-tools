@@ -893,10 +893,14 @@ function linesTable(c, g) {
   const sd = SD_CACHE.get(c.key);
   const host = el('div', {}, el('p', { class: 'muted', text: 'Loading…' }));
   const entry = state.byKey.get(c.key);
+  const groupers = new Set(c.groupers ?? []);
   (sd ?? loadSd(entry)).then((def) => {
     const elements = (def.snapshot?.element ?? def.differential?.element ?? []).filter((e) => (e.id ?? e.path).includes('.'));
     const rows = elements.map((e) => {
       const id = e.id ?? e.path;
+      if (groupers.has(id)) {
+        return el('tr', { class: 'st-grouper' }, el('td', {}, elementId(id)), el('td', { colspan: 3, class: 'muted', text: 'grouping element - not mapped (its elements are)' }));
+      }
       const l = byCode.get(id) ?? byCode.get(e.path);
       const targets = l?.targets?.length ? l.targets : [null];
       return targets.map((t, i) =>

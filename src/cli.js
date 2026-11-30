@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import { runCompare } from './compare.js';
 import { loadConfig } from './config.js';
 import { fetchAll, readCatalog, readModel } from './fetch.js';
-import { modelElements } from './catalog.js';
+import { grouperIds, modelElements } from './catalog.js';
 import { runMaps, scaffoldCsv } from './csv-mappings.js';
 import { runProgress } from './progress.js';
 import { renderAll } from './render.js';
@@ -109,12 +109,12 @@ async function main(argv) {
       const file = path.join(config.mappings.dir, name);
       await mkdir(config.mappings.dir, { recursive: true });
       const sd = await readModel(config.output, source);
-      await writeFile(file, scaffoldCsv(sd), { flag: 'wx' }).catch((err) => {
+      await writeFile(file, scaffoldCsv(sd, config.mappings.groupers), { flag: 'wx' }).catch((err) => {
         throw err.code === 'EEXIST' ? new Error(`${file} already exists`) : err;
       });
       const { errors } = await runMaps({ dir: config.mappings.dir, canonical: config.mappings.canonical, models: catalog.models, only: [name], log: () => {} });
       if (errors.length) throw new Error(errors.join('\n'));
-      console.log(`${file}: ${modelElements(sd).length} elements to map (EHDS ${source.version ?? '?'}, BE ${target.version ?? '?'})`);
+      console.log(`${file}: ${modelElements(sd).length - grouperIds(sd, config.mappings.groupers).size} elements to map (EHDS ${source.version ?? '?'}, BE ${target.version ?? '?'})`);
       console.log(`fill in relationship, targetCode and comment, then run "ehds-tools maps"`);
       return 0;
     }
@@ -133,11 +133,13 @@ async function main(argv) {
             return sets.get(entry.key);
           }
         : null;
+      const groupersOf = catalog ? async (entry) => grouperIds(await readModel(config.output, entry), config.mappings.groupers) : null;
       const { results, errors, warnings } = await runMaps({
         dir: config.mappings.dir,
         canonical: config.mappings.canonical,
         models: catalog?.models ?? [],
         elementsOf,
+        groupersOf,
         check: values.check,
         remap: values.remap ?? [],
         only: args.length ? args.map((a) => path.basename(a)) : null,

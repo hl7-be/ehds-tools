@@ -51,6 +51,7 @@ SUSHI (`npm i -g fsh-sushi`) only when the EHDS models are built from source.
 | `site` | built site | | `--site` |
 | `mappings.dir` | the ConceptMaps | `EHDS_MAPPINGS` | `--mappings` |
 | `mappings.canonical` | base url of new ConceptMaps | | |
+| `mappings.groupers` | grouping elements never mapped (below), e.g. `["EHDSDataSet.header"]` | | |
 | `compositions` | the compositions file (below), default `compositions.json` | | |
 
 Options override environment variables, which override the file.
@@ -105,6 +106,14 @@ Belgian model, `<EHDSModel>--<BeModel>.csv` (double dash: Belgian names can cont
 
 An EHDS element mapped to two Belgian elements has two rows. The CSV opens in Excel; keep it
 UTF-8 and comma separated.
+
+**Groupers** are never mapped: elements that only group others, such as the `header` every EHDS
+model inherits from `EHDSDataSet` (its elements - subject, identifier, ... - are mapped, the
+header itself is not). List them in `mappings.groupers` in the config; an element inherited from a
+listed one (its snapshot `base.path`) is a grouper too, so `EHDSDataSet.header` covers
+`EHDSCondition.header` and the others. Groupers get no row in a new CSV, are not counted (mapped,
+open, coverage, progress), show as "grouping element" in the lines on the site, and a CSV row on
+one is an error in `maps` (when the models are fetched).
 
 ```sh
 node src/cli.js new-mapping EHDSCondition --target BeModelProblem   # the CSV, every EHDS element open

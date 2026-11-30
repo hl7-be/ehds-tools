@@ -101,3 +101,37 @@ test('runMaps: generate, check, out of date, orphan, scaffold', async () => {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('groupers: inherited through base.path, left out of the CSV and the counts, a row on one is an error', async () => {
+  const { grouperIds } = await import('../src/catalog.js');
+  const { compare } = await import('../src/compare.js');
+  const sd = {
+    url: SRC.url,
+    snapshot: {
+      element: [
+        { id: 'EHDSCondition', path: 'EHDSCondition' },
+        { id: 'EHDSCondition.header', path: 'EHDSCondition.header', base: { path: 'EHDSDataSet.header' } },
+        { id: 'EHDSCondition.header.subject', path: 'EHDSCondition.header.subject', base: { path: 'EHDSDataSet.header.subject' } },
+        { id: 'EHDSCondition.code', path: 'EHDSCondition.code', base: { path: 'EHDSCondition.code' } },
+      ],
+    },
+  };
+  const groupers = ['EHDSDataSet.header'];
+  assert.deepEqual([...grouperIds(sd, groupers)], ['EHDSCondition.header']);
+  assert.doesNotMatch(scaffoldCsv(sd, groupers), /EHDSCondition\.header,/);
+
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'ehds-grp-'));
+  try {
+    await writeFile(path.join(dir, 'EHDSCondition--BeModelProblem.csv'), `${HEADER}\nEHDSCondition.header,,unmatched,,,\nEHDSCondition.code,,equivalent,BeModelProblem.code,,\n`);
+    const r = await runMaps({ dir, canonical: 'http://x/ConceptMap', models: [SRC, TGT], groupersOf: async () => grouperIds(sd, groupers), log: () => {} });
+    assert.match(r.errors[0], /:2: EHDSCondition\.header is a grouping element/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+
+  const groups = [{ source: SRC.url, target: TGT.url, conceptMap: { id: 'cm' }, file: 'x.json', elements: [{ code: 'EHDSCondition.code', status: 'mapped', targets: [{ code: 'BeModelProblem.code' }] }], unknownElements: [] }];
+  const [m] = compare([{ entry: { ...SRC, key: 'k', kind: 'logical' }, sd }], groups, new Map(), { groupers }).models;
+  assert.equal(m.elementCount, 2, 'header.subject and code; not the header');
+  assert.deepEqual(m.groupers, ['EHDSCondition.header']);
+  assert.deepEqual(m.mappings[0].counts, { mapped: 1, noMap: 0, open: 1 });
+});

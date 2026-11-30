@@ -23,6 +23,7 @@ const DEFAULTS = {
   mappings: {
     dir: 'mappings', // ConceptMaps from the EHDS models to the Belgian models
     canonical: 'https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap', // base for new ConceptMap urls
+    groupers: [], // grouping elements never mapped (and their inherited copies), e.g. EHDSDataSet.header
   },
 };
 

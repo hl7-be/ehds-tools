@@ -1,6 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { modelElements } from './catalog.js';
+import { grouperIds, modelElements } from './catalog.js';
 
 /**
  * Mappings written as CSV, as in the CareSets IGs - one file per EHDS model and Belgian model:
@@ -194,9 +194,10 @@ function splitVersion(c) {
   return i < 0 ? { url: c, version: null } : { url: c.slice(0, i), version: c.slice(i + 1) };
 }
 
-/** A new mapping CSV: one open row per EHDS element, with its short description. */
-export function scaffoldCsv(sd) {
-  return toCsv([COLUMNS, ...modelElements(sd).map((e) => [e.id, e.short ?? '', '', '', '', ''])]);
+/** A new mapping CSV: one open row per EHDS element (groupers left out), with its short description. */
+export function scaffoldCsv(sd, groupers = []) {
+  const skip = grouperIds(sd, groupers);
+  return toCsv([COLUMNS, ...modelElements(sd).filter((e) => !skip.has(e.id)).map((e) => [e.id, e.short ?? '', '', '', '', ''])]);
 }
 
 // ---------------------------------------------------------------- run
@@ -207,9 +208,11 @@ export function scaffoldCsv(sd) {
  *            to check the element codes
  *   check    do not write; report what is out of date
  *   remap    CSV file names (or pairs) whose versions move to the current model versions
+ *   elementsOf(entry)  the element ids and paths of a model (Set), to check the codes
+ *   groupersOf(entry)  its grouping elements (Set of ids): never mapped, a row on one is an error
  * Returns { results: [{ csv, generated, status, errors, warnings }], errors, warnings }.
  */
-export async function runMaps({ dir, canonical, models = [], elementsOf = null, check = false, remap = [], only = null, now, log = console.error }) {
+export async function runMaps({ dir, canonical, models = [], elementsOf = null, groupersOf = null, check = false, remap = [], only = null, now, log = console.error }) {
   let files;
   try {
     files = (await readdir(dir)).filter((f) => f.toLowerCase().endsWith('.csv'));
@@ -248,6 +251,12 @@ export async function runMaps({ dir, canonical, models = [], elementsOf = null, 
     if (!previous && !sourceEntry) res.errors.push(`${f}: EHDS model ${pair.source} not found (fetch the models first)`);
     if (!previous && !targetEntry) res.errors.push(`${f}: Belgian model ${pair.target} not found (fetch the models first)`);
 
+    // grouping elements are never mapped
+    const groupers = groupersOf && sourceEntry ? await groupersOf(sourceEntry) : new Set();
+    for (const r of rows.filter((x) => groupers.has(x.sourceCode))) {
+      res.errors.push(`${f}:${r.line}: ${r.sourceCode} is a grouping element (mappings.groupers) - it is never mapped; remove the row`);
+    }
+
     // element codes against the models, when they are loaded
     if (elementsOf) {
       const src = sourceEntry ? await elementsOf(sourceEntry) : null;
@@ -256,7 +265,7 @@ export async function runMaps({ dir, canonical, models = [], elementsOf = null, 
         const unknown = [...new Set(rows.map((r) => r.sourceCode).filter((c) => c && !src.has(c)))];
         if (unknown.length) res.warnings.push(`${f}: not in ${pair.source}: ${unknown.join(', ')}`);
         const listed = new Set(rows.map((r) => r.sourceCode));
-        const missing = [...src].filter((c) => c.includes('.') && !listed.has(c) && !/\.(id|extension|modifierExtension)$/.test(c));
+        const missing = [...src].filter((c) => c.includes('.') && !listed.has(c) && !groupers.has(c) && !/\.(id|extension|modifierExtension)$/.test(c));
         if (missing.length) res.warnings.push(`${f}: ${missing.length} element${missing.length > 1 ? 's' : ''} of ${pair.source} not in the CSV (counted as open): ${missing.slice(0, 8).join(', ')}${missing.length > 8 ? ', ...' : ''}`);
       }
       if (tgt) {

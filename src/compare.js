@@ -1,4 +1,4 @@
-import { modelElements } from './catalog.js';
+import { grouperIds, modelElements } from './catalog.js';
 import { loadCompositions, placeModels, placeTargets } from './compositions.js';
 import { readCatalog, readModel } from './fetch.js';
 import { loadMappings, mappingGroups } from './mappings.js';
@@ -9,14 +9,17 @@ import { loadMappings, mappingGroups } from './mappings.js';
  *   targets Belgian side: Map url -> { entry, sd }
  * Per EHDS model: the Belgian models it is mapped to, element coverage, the remarks,
  * and whether either model changed since the mapping was made.
+ * groupers: grouping elements never mapped (config mappings.groupers) - not counted.
  */
-export function compare(models, groups, targets = new Map()) {
+export function compare(models, groups, targets = new Map(), { groupers = [] } = {}) {
   const byUrl = new Map(models.map((m) => [m.entry.url, m]));
   const unknownSources = groups.filter((g) => !byUrl.has(g.source));
 
   const result = models.map(({ entry, sd }) => {
-    const elements = modelElements(sd);
-    const known = new Set(elements.flatMap((e) => [e.id, e.path]));
+    const all = modelElements(sd);
+    const known = new Set(all.flatMap((e) => [e.id, e.path]));
+    const grouping = grouperIds(sd, groupers);
+    const elements = all.filter((e) => !grouping.has(e.id));
     const mappings = groups
       .filter((g) => g.source === entry.url)
       .map((g) => {
@@ -61,6 +64,7 @@ export function compare(models, groups, targets = new Map()) {
       version: entry.version,
       date: entry.date,
       elementCount: elements.length,
+      groupers: [...grouping],
       mapped: mappings.length > 0,
       remarkCount: mappings.reduce((n, m) => n + m.remarks.length, 0),
       mappings,
@@ -115,7 +119,7 @@ export async function runCompare(config, { maps } = {}) {
   const models = await Promise.all(preferred.filter((m) => m.side === 'ehds').map(load));
   const targets = new Map((await Promise.all(preferred.filter((m) => m.side === 'be').map(load))).map((t) => [t.entry.url, t]));
   const groups = mappingGroups(maps ?? (await loadMappings(config.mappings.dir)));
-  const report = { ...compare(models, groups, targets), source: catalog.sides.ehds };
+  const report = { ...compare(models, groups, targets, { groupers: config.mappings.groupers ?? [] }), source: catalog.sides.ehds };
   return placeReport(report, models, await loadCompositions(config.compositions));
 }
 

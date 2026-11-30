@@ -11,6 +11,18 @@ export function classify(sd) {
   return null;
 }
 
+/**
+ * Grouping elements that are never mapped (config mappings.groupers, e.g. EHDSDataSet.header):
+ * matched on id, path or base path, so the copies inherited from a listed element
+ * (EHDSCondition.header, base EHDSDataSet.header) are groupers too. Returns their ids.
+ */
+export function grouperIds(sd, groupers = []) {
+  const listed = new Set(groupers);
+  if (!listed.size) return new Set();
+  const all = sd.snapshot?.element ?? sd.differential?.element ?? [];
+  return new Set(all.filter((e) => listed.has(e.id) || listed.has(e.path) || listed.has(e.base?.path)).map((e) => e.id ?? e.path));
+}
+
 /** Elements of a StructureDefinition, without the root. */
 export function modelElements(sd) {
   const elements = sd.snapshot?.element ?? sd.differential?.element ?? [];
