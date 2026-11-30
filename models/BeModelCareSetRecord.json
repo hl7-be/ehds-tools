@@ -1,0 +1,281 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "BeModelCareSetRecord",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/StructureDefinition/BeModelCareSetRecord",
+  "version": "0.0.1",
+  "name": "BeModelCareSetRecord",
+  "title": "CareSet record - common class (dummy, not implemented)",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-11-27",
+  "publisher": "HL7 Belgium",
+  "description": "DUMMY. The common class of the Belgian CareSet record models (identifier, patient, recordedDate, recorder, status, category, note), as designed - not implemented in any IG yet. It is the Belgian counterpart of EHDSDataSet, so that the header of the EHDS models can be mapped once.",
+  "fhirVersion": "4.0.1",
+  "kind": "logical",
+  "abstract": true,
+  "type": "https://www.ehealth.fgov.be/standards/fhir/ehds/StructureDefinition/BeModelCareSetRecord",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Base",
+  "derivation": "specialization",
+  "snapshot": {
+    "element": [
+      {
+        "id": "BeModelCareSetRecord",
+        "path": "BeModelCareSetRecord",
+        "short": "CareSet record (dummy common class)",
+        "definition": "The elements every Belgian CareSet record model has in common. DUMMY: designed, not implemented - it stands in for the class the CareSet models would be based on, so that EHDSDataSet can be mapped.",
+        "min": 0,
+        "max": "*",
+        "base": {
+          "path": "BeModelCareSetRecord",
+          "min": 0,
+          "max": "*"
+        }
+      },
+      {
+        "id": "BeModelCareSetRecord.identifier",
+        "path": "BeModelCareSetRecord.identifier",
+        "short": "Business identifier(s) of the record",
+        "definition": "Business identifiers of the record. Each CareSet model narrows the cardinality as needed (e.g. 1..*).",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ],
+        "base": {
+          "path": "BeModelCareSetRecord.identifier",
+          "min": 0,
+          "max": "*"
+        }
+      },
+      {
+        "id": "BeModelCareSetRecord.patient",
+        "path": "BeModelCareSetRecord.patient",
+        "short": "The patient the record is about",
+        "definition": "The patient the record is about.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Patient"
+            ]
+          }
+        ],
+        "base": {
+          "path": "BeModelCareSetRecord.patient",
+          "min": 1,
+          "max": "1"
+        }
+      },
+      {
+        "id": "BeModelCareSetRecord.recordedDate",
+        "path": "BeModelCareSetRecord.recordedDate",
+        "short": "When the record was made",
+        "definition": "When the information was recorded (or last changed) in the system.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ],
+        "base": {
+          "path": "BeModelCareSetRecord.recordedDate",
+          "min": 1,
+          "max": "1"
+        }
+      },
+      {
+        "id": "BeModelCareSetRecord.recorder",
+        "path": "BeModelCareSetRecord.recorder",
+        "short": "Who recorded the information",
+        "definition": "The professional or organisation that recorded the information.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Practitioner",
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+              "http://hl7.org/fhir/StructureDefinition/Organization"
+            ]
+          }
+        ],
+        "base": {
+          "path": "BeModelCareSetRecord.recorder",
+          "min": 0,
+          "max": "1"
+        }
+      },
+      {
+        "id": "BeModelCareSetRecord.status",
+        "path": "BeModelCareSetRecord.status",
+        "short": "Status of the record",
+        "definition": "Status of the record. Each CareSet model binds its own value set.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "base": {
+          "path": "BeModelCareSetRecord.status",
+          "min": 0,
+          "max": "1"
+        }
+      },
+      {
+        "id": "BeModelCareSetRecord.category",
+        "path": "BeModelCareSetRecord.category",
+        "short": "Category of the record",
+        "definition": "Classification of the record.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "base": {
+          "path": "BeModelCareSetRecord.category",
+          "min": 0,
+          "max": "*"
+        }
+      },
+      {
+        "id": "BeModelCareSetRecord.note",
+        "path": "BeModelCareSetRecord.note",
+        "short": "Notes about the record",
+        "definition": "Free-text notes. CareSet models may narrow the cardinality (e.g. 0..1).",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Annotation"
+          }
+        ],
+        "base": {
+          "path": "BeModelCareSetRecord.note",
+          "min": 0,
+          "max": "*"
+        }
+      }
+    ]
+  },
+  "differential": {
+    "element": [
+      {
+        "id": "BeModelCareSetRecord",
+        "path": "BeModelCareSetRecord",
+        "short": "CareSet record (dummy common class)",
+        "definition": "The elements every Belgian CareSet record model has in common. DUMMY: designed, not implemented - it stands in for the class the CareSet models would be based on, so that EHDSDataSet can be mapped.",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "BeModelCareSetRecord.identifier",
+        "path": "BeModelCareSetRecord.identifier",
+        "short": "Business identifier(s) of the record",
+        "definition": "Business identifiers of the record. Each CareSet model narrows the cardinality as needed (e.g. 1..*).",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Identifier"
+          }
+        ]
+      },
+      {
+        "id": "BeModelCareSetRecord.patient",
+        "path": "BeModelCareSetRecord.patient",
+        "short": "The patient the record is about",
+        "definition": "The patient the record is about.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Patient"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BeModelCareSetRecord.recordedDate",
+        "path": "BeModelCareSetRecord.recordedDate",
+        "short": "When the record was made",
+        "definition": "When the information was recorded (or last changed) in the system.",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "BeModelCareSetRecord.recorder",
+        "path": "BeModelCareSetRecord.recorder",
+        "short": "Who recorded the information",
+        "definition": "The professional or organisation that recorded the information.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Practitioner",
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+              "http://hl7.org/fhir/StructureDefinition/Organization"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BeModelCareSetRecord.status",
+        "path": "BeModelCareSetRecord.status",
+        "short": "Status of the record",
+        "definition": "Status of the record. Each CareSet model binds its own value set.",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "BeModelCareSetRecord.category",
+        "path": "BeModelCareSetRecord.category",
+        "short": "Category of the record",
+        "definition": "Classification of the record.",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "BeModelCareSetRecord.note",
+        "path": "BeModelCareSetRecord.note",
+        "short": "Notes about the record",
+        "definition": "Free-text notes. CareSet models may narrow the cardinality (e.g. 0..1).",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Annotation"
+          }
+        ]
+      }
+    ]
+  }
+}

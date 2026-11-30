@@ -62,8 +62,15 @@ latest commit); **auto** (default) tries published, then source.
 
 Belgian sources, as in `caresets.json`: `release` (`packageId`, `version` "latest" or a specific
 one), `ci` (`from` = a build.fhir.org address, or `repo` + `branch`), `url` (one
-StructureDefinition). Optional: `package` (grouping label), `names` (only these). When the same
+StructureDefinition), `file` (`path`: one StructureDefinition on disk, for a model that is not
+published yet). Optional: `package` (grouping label), `names` (only these). When the same
 model comes from two sources, the first one listed prevails; the other is shown as a variant.
+
+[models/BeModelCareSetRecord.json](models/BeModelCareSetRecord.json) is such a model: a **dummy**
+of the common class of the Belgian CareSet records (identifier, patient, recordedDate, recorder,
+status, category, note), designed but not implemented in any IG. It stands in for the Belgian
+counterpart of `EHDSDataSet`, so that the header every EHDS model inherits is mapped once
+(`EHDSDataSet--BeModelCareSetRecord.csv`); the header lines of the other mappings point to it.
 
 ## Compositions
 

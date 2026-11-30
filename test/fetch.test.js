@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import * as tar from 'tar';
-import { parseBuildUrl } from '../src/belgian-source.js';
+import { fetchBelgianSource, parseBuildUrl } from '../src/belgian-source.js';
 import { classify, packageDate, resolveVariants } from '../src/catalog.js';
 import { loadConfig } from '../src/config.js';
 import { staleness } from '../src/ehds-source.js';
@@ -32,6 +32,22 @@ test('publishedPackageUrls: default branch uses CI root then GitHub Pages; other
 test('parseBuildUrl ignores the language folder', () => {
   assert.deepEqual(parseBuildUrl('https://build.fhir.org/ig/hl7-be/patient-dossier/branches/clinical-report/en/'), { owner: 'hl7-be', repo: 'patient-dossier', branch: 'clinical-report' });
   assert.deepEqual(parseBuildUrl('https://build.fhir.org/ig/hl7-be/core/'), { owner: 'hl7-be', repo: 'core', branch: '' });
+});
+
+test('file source: one StructureDefinition from disk', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'ehds-file-'));
+  try {
+    const file = path.join(dir, 'BeModelX.json');
+    await writeFile(file, JSON.stringify({ resourceType: 'StructureDefinition', id: 'BeModelX', name: 'BeModelX', url: 'http://x/BeModelX', kind: 'logical' }));
+    const got = await fetchBelgianSource({ kind: 'file', path: file, package: 'Dummy' }, { log: () => {} });
+    assert.equal(got.resources[0].id, 'BeModelX');
+    assert.equal(got.pkg.label, 'Dummy');
+    assert.equal(got.source.type, 'file');
+    await writeFile(file, '{"resourceType":"ValueSet"}');
+    await assert.rejects(fetchBelgianSource({ kind: 'file', path: file }, { log: () => {} }), /not a StructureDefinition/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
 
 test('config precedence: overrides > env > file > defaults; empty values ignored', async () => {
