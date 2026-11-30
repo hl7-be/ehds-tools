@@ -1,4 +1,5 @@
 // Copied from CareSetsOverview (server/lib/fhir2puml.js) so the diagrams match the CareSets tool.
+// One addition here: completeDifferential (parents and cardinalities a differential leaves out).
 // ---------------------------------------------------------------------------
 // FHIR Logical Model (StructureDefinition) -> PlantUML
 //
@@ -90,7 +91,7 @@ export function fhirToPlantUML(fhirJson, userOptions = {}) {
   }
 
   const rawElements =
-    view === "snapshot" ? fhirJson.snapshot.element : fhirJson.differential.element;
+    view === "snapshot" ? fhirJson.snapshot.element : completeDifferential(fhirJson);
   const elements = options.denormalize ? denormalizeElements(rawElements) : rawElements;
 
   for (const el of elements) {
@@ -111,7 +112,7 @@ export function fhirToPlantUML(fhirJson, userOptions = {}) {
     // right, which PlantUML otherwise crops tight against the longest line.
     const pad = "  ";
 
-    const inherited = view === "snapshot" && !diffPaths.has(el.path);
+    const inherited = (view === "snapshot" && !diffPaths.has(el.path)) || el._ancestor;
     if (inherited) {
       lines.push(`${indent}|_ //${name}// ${card}${typeSuffix}${pad}`);
     } else if (view === "snapshot") {
@@ -124,6 +125,39 @@ export function fhirToPlantUML(fhirJson, userOptions = {}) {
   lines.push("}");
   lines.push("@enduml");
   return lines.join("\n");
+}
+
+/**
+ * The differential as a tree that nests: a differential lists only what the model changes, so an
+ * element can come without its parent (EHDSAllergyIntolerance.header.identifier without
+ * EHDSAllergyIntolerance.header, inherited from EHDSDataSet) and without its cardinality. PlantUML's
+ * |_ tree then loses the nesting. Missing parents are taken from the snapshot (flagged _ancestor,
+ * drawn in italics as inherited), missing min/max too. Without a snapshot the differential is kept.
+ */
+export function completeDifferential(sd) {
+  const diff = sd.differential?.element ?? [];
+  const snap = sd.snapshot?.element;
+  if (!snap?.length) return diff;
+  const byId = new Map(snap.map((e) => [e.id ?? e.path, e]));
+  const seen = new Set();
+  const out = [];
+  const add = (el, ancestor) => {
+    const id = el.id ?? el.path;
+    if (seen.has(id)) return;
+    seen.add(id);
+    const s = byId.get(id);
+    out.push({ ...(ancestor ? s : el), min: el.min ?? s?.min, max: el.max ?? s?.max, ...(ancestor ? { _ancestor: true } : {}) });
+  };
+  for (const el of diff) {
+    const id = el.id ?? el.path;
+    const parts = id.split(".");
+    for (let i = 2; i < parts.length; i++) {
+      const parent = parts.slice(0, i).join(".");
+      if (!seen.has(parent) && byId.has(parent)) add(byId.get(parent), true);
+    }
+    add(el, false);
+  }
+  return out;
 }
 
 // PlantUML aliases must not contain spaces or punctuation.

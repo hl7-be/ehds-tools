@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fhirToPlantUML } from '../src/diagrams/modelgram.js';
+import { completeDifferential, fhirToPlantUML } from '../src/diagrams/modelgram.js';
 import { fhirToUml } from '../src/diagrams/uml.js';
 
 const sd = {
@@ -34,4 +34,39 @@ test('uml: backbone elements become classes by composition; other models and ref
   assert.match(puml, /c_EHDSPatient --> "0\.\.1" x_EHDSHealthProfessional : gp/);
   assert.match(puml, /dateOfBirth : dateTime \[0\.\.1\]/);
   assert.doesNotMatch(puml, /name : EHDSHumanName/);
+});
+
+// A differential that only lists what it changes: header.identifier without header, no cardinality.
+const ehds = {
+  resourceType: 'StructureDefinition',
+  name: 'EHDSAllergy',
+  kind: 'logical',
+  baseDefinition: 'http://x/EHDSDataSet',
+  differential: {
+    element: [
+      { id: 'EHDSAllergy', path: 'EHDSAllergy' },
+      { id: 'EHDSAllergy.header.identifier', path: 'EHDSAllergy.header.identifier' },
+      { id: 'EHDSAllergy.note', path: 'EHDSAllergy.note', min: 0, max: '1' },
+      { id: 'EHDSAllergy.reaction.onset', path: 'EHDSAllergy.reaction.onset', min: 0, max: '1' },
+    ],
+  },
+  snapshot: {
+    element: [
+      { id: 'EHDSAllergy', path: 'EHDSAllergy', min: 0, max: '*' },
+      { id: 'EHDSAllergy.header', path: 'EHDSAllergy.header', min: 1, max: '1', base: { path: 'EHDSDataSet.header' } },
+      { id: 'EHDSAllergy.header.subject', path: 'EHDSAllergy.header.subject', min: 1, max: '1', base: { path: 'EHDSDataSet.header.subject' } },
+      { id: 'EHDSAllergy.header.identifier', path: 'EHDSAllergy.header.identifier', min: 0, max: '*', base: { path: 'EHDSDataSet.header.identifier' } },
+      { id: 'EHDSAllergy.note', path: 'EHDSAllergy.note', min: 0, max: '1' },
+      { id: 'EHDSAllergy.reaction', path: 'EHDSAllergy.reaction', min: 0, max: '*' },
+      { id: 'EHDSAllergy.reaction.onset', path: 'EHDSAllergy.reaction.onset', min: 0, max: '1' },
+    ],
+  },
+};
+
+test('modelgram: parents and cardinalities missing from the differential come from the snapshot', () => {
+  const puml = fhirToPlantUML(ehds);
+  assert.match(puml, /\n {2}\|_ \/\/header\/\/ 1\.\.1 {2}\n {4}\|_ identifier 0\.\.\* {2}\n {2}\|_ note 0\.\.1/);
+  assert.match(puml, /\n {2}\|_ \/\/reaction\/\/ 0\.\.\* {2}\n {4}\|_ onset 0\.\.1/);
+  assert.doesNotMatch(puml, /subject/); // not in the differential
+  assert.equal(completeDifferential({ differential: ehds.differential }).length, 4); // no snapshot: as is
 });
