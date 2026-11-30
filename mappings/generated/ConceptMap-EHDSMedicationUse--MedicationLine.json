@@ -1,0 +1,172 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSMedicationUse--MedicationLine",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSMedicationUse--MedicationLine",
+  "name": "EHDSMedicationUseMedicationLine",
+  "title": "EHDSMedicationUse to MedicationLine",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.523Z",
+  "description": "Generated from mappings/EHDSMedicationUse--MedicationLine.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSMedicationUse|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BeModelMedicationLine|1.1.1",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSMedicationUse",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BeModelMedicationLine",
+      "targetVersion": "1.1.1",
+      "element": [
+        {
+          "code": "EHDSMedicationUse.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.patient",
+              "display": "Patient",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.header.identifier",
+          "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.identifier",
+              "display": "Unique identifier",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.recorder",
+              "display": "Recorder",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.recordedDate",
+              "display": "Timestamp the medication line content was recorded or last updated.",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.header.status",
+          "display": "Status of the medicinal product use statement, e.g. ‘recorded’.",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.status",
+              "display": "Status of the line entry",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.medication",
+          "display": "Describes the medicinal product.",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.medication.product",
+              "display": "Product reference, identifier or name",
+              "equivalence": "equivalent",
+              "comment": "EHDSMedication -> BeModelMedication."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.reason[x]",
+          "display": "Reason for the use of the medicinal product (typically diagnosis or a procedure).",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.reason.code",
+              "display": "Code of the condition, or free text",
+              "equivalence": "equivalent",
+              "comment": "Code or text."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.dosageInstructions",
+          "display": "Details of how medicinal product is / was / shall be taken.",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.dosage",
+              "display": "Structured Dosage",
+              "equivalence": "equivalent",
+              "comment": "EHDSDosage -> BeModelDosagingInformation; 1..1 -> 0..*."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.periodOfUse",
+          "display": "Period when the patient took, is taking or is required to take the medicinal product.",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.effectivePeriod",
+              "display": "Period of medication treatment",
+              "equivalence": "equivalent",
+              "comment": "Period -> start (1..1) and end."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.derivedFrom[x]",
+          "display": "Prescriptions, dispensations or administrations that are the basis of this medicinal product use statement.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No link to the prescriptions, dispensations or administrations."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationUse.note",
+          "display": "Additional information about the medicinal product use statement.",
+          "target": [
+            {
+              "code": "BeModelMedicationLine.note",
+              "display": "A note captured by a professional",
+              "equivalence": "equivalent",
+              "comment": "EHDS string 0..1 -> Annotation (text)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

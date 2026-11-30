@@ -1,0 +1,190 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSImmunisation--BeModelVaccination",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSImmunisation--BeModelVaccination",
+  "name": "EHDSImmunisationBeModelVaccination",
+  "title": "EHDSImmunisation to BeModelVaccination",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.516Z",
+  "description": "Generated from mappings/EHDSImmunisation--BeModelVaccination.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSImmunisation|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/vaccination/StructureDefinition/be-model-vaccination|1.1.3",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSImmunisation",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/vaccination/StructureDefinition/be-model-vaccination",
+      "targetVersion": "1.1.3",
+      "element": [
+        {
+          "code": "EHDSImmunisation.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "be-model-vaccination.patient",
+              "display": "The patient that received vaccination.",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.header.identifier",
+          "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
+          "target": [
+            {
+              "code": "be-model-vaccination.identifier",
+              "display": "The business identifier(s) for the vaccination entry",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "be-model-vaccination.recorder",
+              "display": "The professional that recorded the administration of the vaccine",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "be-model-vaccination.recorded",
+              "display": "The date and time when the administration of the vaccine was recorded",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class). EHDS: date of finalisation/issuance; Belgian: when it was recorded. Named recorded in BeModelVaccination (issue: rename to recordedDate)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.header.status",
+          "display": "Status of the immunisation event, e.g. completed, not done.",
+          "target": [
+            {
+              "code": "be-model-vaccination.status",
+              "display": "The status of this vaccination record entry",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.diseaseOrAgentTargeted",
+          "display": "Disease or agent that the vaccination provides protection against.",
+          "target": [
+            {
+              "code": "be-model-vaccination.vaccineCode",
+              "display": "The vaccine code, typically identified by the diseas(s) it covers. For example MMR, HPV, Tetanus, DTPa",
+              "equivalence": "inexact",
+              "comment": "No separate element: the Belgian vaccine code is typically identified by the disease(s) targeted."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.vaccine",
+          "display": "Type of immunisation.",
+          "target": [
+            {
+              "code": "be-model-vaccination.vaccineCode",
+              "display": "The vaccine code, typically identified by the diseas(s) it covers. For example MMR, HPV, Tetanus, DTPa",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.administeredProduct",
+          "display": "Administered medicinal product, including batch/lot details",
+          "target": [
+            {
+              "code": "be-model-vaccination.administeredProduct.product[x]",
+              "display": "The actual product that was administered. This should be a product code or a reference to an actual Medication resource",
+              "equivalence": "equivalent",
+              "comment": "EHDSMedication -> Reference or CodeableConcept."
+            },
+            {
+              "code": "be-model-vaccination.administeredProduct.lotNumber",
+              "display": "The lot number",
+              "equivalence": "narrower",
+              "comment": "The batch/lot of the EHDSMedication."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.administrationTime",
+          "display": "The date and optionally the exact time when the vaccination was administered.",
+          "target": [
+            {
+              "code": "be-model-vaccination.vaccinationDate[x]",
+              "display": "The date and time when the vaccination has been administered",
+              "equivalence": "equivalent",
+              "comment": "1..1 -> 0..1; dateTime or string."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.administeringCentre",
+          "display": "Administering centre or a health authority responsible for the vaccination event.",
+          "target": [
+            {
+              "code": "be-model-vaccination.location",
+              "display": "The location where the immunization is performed.",
+              "equivalence": "inexact",
+              "comment": "EHDS: the centre or health authority (organisation); Belgian: where it was performed (location)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.administrator",
+          "display": "Health professional responsible for administering the immunisation product.",
+          "target": [
+            {
+              "code": "be-model-vaccination.performer",
+              "display": "The professional that administered the medication",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSImmunisation.note",
+          "display": "Free text notes by the health professional.",
+          "target": [
+            {
+              "code": "be-model-vaccination.note",
+              "display": "Additional notes for the vaccination.",
+              "equivalence": "equivalent",
+              "comment": "string -> Attachment in BeModelVaccination (issue: Annotation)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

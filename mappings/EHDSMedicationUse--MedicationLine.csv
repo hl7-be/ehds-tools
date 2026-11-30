@@ -1,0 +1,14 @@
+sourceCode,sourceDisplay,relationship,targetCode,targetDisplay,comment
+EHDSMedicationUse.header.subject,Patient/subject information.,equivalent,BeModelMedicationLine.patient,Patient,As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class).
+EHDSMedicationUse.header.identifier,"Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",equivalent,BeModelMedicationLine.identifier,Unique identifier,As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class).
+EHDSMedicationUse.header.version,Version of the resource.,unmatched,,,Not used in this model (0..0). The Belgian models have no record version either.
+EHDSMedicationUse.header.author[x],Author of the resource.,inexact,BeModelMedicationLine.recorder,Recorder,As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class).
+EHDSMedicationUse.header.date,Date of finalisation/issuance of the resource.,inexact,BeModelMedicationLine.recordedDate,Timestamp the medication line content was recorded or last updated.,As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class).
+EHDSMedicationUse.header.status,"Status of the medicinal product use statement, e.g. ‘recorded’.",inexact,BeModelMedicationLine.status,Status of the line entry,"As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+EHDSMedicationUse.header.language,Language in which the resource is written. Language is expressed by the IETF language tag.,unmatched,,,No language element in the Belgian model.
+EHDSMedicationUse.medication,Describes the medicinal product.,equivalent,BeModelMedicationLine.medication.product,"Product reference, identifier or name",EHDSMedication -> BeModelMedication.
+EHDSMedicationUse.reason[x],Reason for the use of the medicinal product (typically diagnosis or a procedure).,equivalent,BeModelMedicationLine.reason.code,"Code of the condition, or free text",Code or text.
+EHDSMedicationUse.dosageInstructions,Details of how medicinal product is / was / shall be taken.,equivalent,BeModelMedicationLine.dosage,Structured Dosage,EHDSDosage -> BeModelDosagingInformation; 1..1 -> 0..*.
+EHDSMedicationUse.periodOfUse,"Period when the patient took, is taking or is required to take the medicinal product.",equivalent,BeModelMedicationLine.effectivePeriod,Period of medication treatment,Period -> start (1..1) and end.
+EHDSMedicationUse.derivedFrom[x],"Prescriptions, dispensations or administrations that are the basis of this medicinal product use statement.",unmatched,,,"No link to the prescriptions, dispensations or administrations."
+EHDSMedicationUse.note,Additional information about the medicinal product use statement.,equivalent,BeModelMedicationLine.note,A note captured by a professional,EHDS string 0..1 -> Annotation (text).

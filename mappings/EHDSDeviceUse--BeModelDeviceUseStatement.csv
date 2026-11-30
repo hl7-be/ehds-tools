@@ -1,0 +1,14 @@
+sourceCode,sourceDisplay,relationship,targetCode,targetDisplay,comment
+EHDSDeviceUse.header.subject,Patient/subject information.,equivalent,BeModelDeviceUseStatement.patient,Patient,As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class).
+EHDSDeviceUse.header.identifier,"Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",equivalent,BeModelDeviceUseStatement.identifier,Identifier,As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class).
+EHDSDeviceUse.header.version,Version of the resource.,unmatched,,,Not used in this model (0..0). The Belgian models have no record version either.
+EHDSDeviceUse.header.author[x],Author of the resource.,inexact,BeModelDeviceUseStatement.source,Source,"As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. Belgian: source (who reported the use)."
+EHDSDeviceUse.header.date,Date of finalisation/issuance of the resource.,inexact,BeModelDeviceUseStatement.recordedDate,Recorded Date,As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class).
+EHDSDeviceUse.header.status,"Current status of the device usage, e.g. active, completed.",inexact,BeModelDeviceUseStatement.status,Status,"As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+EHDSDeviceUse.header.language,Language in which the resource is written. Language is expressed by the IETF language tag.,unmatched,,,No language element in the Belgian model.
+EHDSDeviceUse.periodOfUse,The period of time during which the device was implanted in the patient or the external device was in use.,wider,BeModelDeviceUseStatement.timing[x],Timing,timing[x] also allows a dateTime or a Timing.
+EHDSDeviceUse.device[x],The details of the device used.,inexact,BeModelDeviceUseStatement.device,Device,CodeableConcept or EHDSDevice -> Reference only (a coded device needs a BeModelDevice).
+EHDSDeviceUse.bodySite,Anatomical location of the device. May include laterality.,equivalent,BeModelDeviceUseStatement.bodySite,Body Site,EHDSBodyStructure -> BeModelBodySite.
+EHDSDeviceUse.reason[x],Reason or justification for the use of the device.,equivalent,BeModelDeviceUseStatement.reasonCode,Reason Code,The coded reason.
+EHDSDeviceUse.reason[x],Reason or justification for the use of the device.,equivalent,BeModelDeviceUseStatement.reasonReference,Reason Reference,"The condition, observation or procedure."
+EHDSDeviceUse.note,Free text notes by the health professional.,equivalent,BeModelDeviceUseStatement.note,Note,EHDS string 0..1 -> Annotation (text).

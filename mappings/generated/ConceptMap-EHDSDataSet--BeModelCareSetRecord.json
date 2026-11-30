@@ -1,0 +1,101 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSDataSet--BeModelCareSetRecord",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSDataSet--BeModelCareSetRecord",
+  "name": "EHDSDataSetBeModelCareSetRecord",
+  "title": "EHDSDataSet to BeModelCareSetRecord",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.512Z",
+  "description": "Generated from mappings/EHDSDataSet--BeModelCareSetRecord.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSDataSet|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/ehds/StructureDefinition/BeModelCareSetRecord|0.0.1",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSDataSet",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/ehds/StructureDefinition/BeModelCareSetRecord",
+      "targetVersion": "0.0.1",
+      "element": [
+        {
+          "code": "EHDSDataSet.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelCareSetRecord.patient",
+              "display": "The patient the record is about",
+              "equivalence": "equivalent",
+              "comment": "EHDSPatient (model) -> Reference(Patient)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDataSet.header.identifier",
+          "display": "Unique identifier of the resource.",
+          "target": [
+            {
+              "code": "BeModelCareSetRecord.identifier",
+              "display": "Business identifier(s) of the record",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSDataSet.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No record version in the Belgian models (versioning is left to the exchange, e.g. meta.versionId)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDataSet.header.author[x]",
+          "display": "Information describing who authored the resource.",
+          "target": [
+            {
+              "code": "BeModelCareSetRecord.recorder",
+              "display": "Who recorded the information",
+              "equivalence": "inexact",
+              "comment": "EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. 0..* -> 0..1; a device cannot be the recorder."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDataSet.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "BeModelCareSetRecord.recordedDate",
+              "display": "When the record was made",
+              "equivalence": "inexact",
+              "comment": "EHDS: date of finalisation/issuance; Belgian: when it was recorded. 0..1 -> 1..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDataSet.header.status",
+          "display": "Status of the resource.",
+          "target": [
+            {
+              "code": "BeModelCareSetRecord.status",
+              "display": "Status of the record",
+              "equivalence": "inexact",
+              "comment": "EHDS CodeableConcept, Belgian code; the value sets differ. 1..1 -> 0..1; each CareSet model binds its own value set."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDataSet.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian models."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
