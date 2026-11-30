@@ -836,6 +836,9 @@ function remarksTable(remarks) {
     el('tbody', {}, ...remarks.map((r) => el('tr', {}, el('td', {}, el('code', { text: r.element })), el('td', {}, r.target ? el('code', { text: r.target }) : '—'), el('td', { text: r.relationship ?? '' }), el('td', { class: 'remark', text: r.remark })))));
 }
 
+/** The figure in the mapping drawer: 'models' (side by side) or 'mapping' (the mapping diagram). */
+let mappingView = 'models';
+
 async function openMapping(modelKey, conceptMapId) {
   const c = state.compareByKey.get(modelKey);
   const g = c?.mappings.find((x) => x.conceptMap.id === conceptMapId);
@@ -855,7 +858,7 @@ async function openMapping(modelKey, conceptMapId) {
     el('div', { class: 'stats' },
       stat(`${pct(g.counts.mapped + g.counts.noMap, c.elementCount)}%`, 'decided'),
       stat(g.counts.mapped, 'mapped'), stat(g.counts.noMap, 'no equivalent'), stat(g.counts.open, 'open'), stat(g.remarks.length, 'remarks')),
-    el('div', { class: 'side-by-side' }, figure(src, 'EHDS'), figure(tgt, 'Belgian')),
+    mappingFigure(g, figure(src, 'EHDS'), figure(tgt, 'Belgian')),
     el('h3', { class: 'section-head', text: 'Lines' }),
     g.csv ? el('p', { class: 'hint' }, 'Written in ', el('a', { href: `data/mappings/${encodeURIComponent(g.csv)}`, download: g.csv, text: g.csv }),
       ...(editUrl(g.csv) ? [' · ', el('a', { href: editUrl(g.csv), target: '_blank', rel: 'noreferrer', text: 'edit on GitHub ↗' })] : []),
@@ -870,6 +873,29 @@ async function openMapping(modelKey, conceptMapId) {
       ['Belgian model', `${g.target}${g.targetVersion ? ` | mapped against ${g.targetVersion}` : ''}${tgt ? ` (now ${tgt.version ?? '—'}, ${fmtDay(tgt.date)})` : ''}`],
     ].flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })])),
   );
+}
+
+/** The two models side by side, or the mapping diagram (arrows from EHDS to Belgian elements). */
+function mappingFigure(g, ehds, belgian) {
+  const host = el('div');
+  const tabs = el('div', { class: 'subtabs view-tabs' });
+  const views = { models: 'Models side by side', mapping: 'Mapping diagram' };
+  const show = async (v) => {
+    mappingView = v;
+    for (const b of tabs.children) b.classList.toggle('is-active', b.dataset.v === v);
+    if (v === 'models') return setChildren(host, el('div', { class: 'side-by-side' }, ehds, belgian));
+    const d = g.diagram;
+    if (!d?.svg) return setChildren(host, el('p', { class: 'notice problem', text: d?.error ?? (g.targetFound ? 'No mapping diagram rendered' : 'The Belgian model is not fetched') }));
+    const name = g.file.replace(/^ConceptMap-|.json$/g, '');
+    setChildren(host,
+      el('div', { class: 'figure-tools' },
+        el('a', { class: 'btn btn-sm', href: dataUrl(d.svg), target: '_blank', rel: 'noreferrer', text: 'Open SVG' }),
+        el('a', { class: 'btn btn-sm', href: dataUrl(d.puml), download: `${name}.mapping.puml`, text: 'Download .puml' })),
+      el('div', { class: 'drawer-figure' }, el('img', { src: dataUrl(d.svg), alt: `Mapping ${name}` })));
+  };
+  for (const [v, label] of Object.entries(views)) tabs.append(el('button', { class: 'subtab', 'data-v': v, text: label, onclick: () => show(v) }));
+  show(mappingView);
+  return el('div', {}, tabs, host);
 }
 
 /** The CSV on GitHub (edit page), when the site knows its repository. */

@@ -5,6 +5,7 @@ import { readCatalog, readModel } from './fetch.js';
 import { fhirToPlantUML, stageColor } from './diagrams/modelgram.js';
 import { renderSvgBatch } from './diagrams/plantuml.js';
 import { fhirToUml } from './diagrams/uml.js';
+import { mappingToPlantUML } from './diagrams/mapping.js';
 
 export const DIAGRAMS = {
   modelgram: (sd, bg) => fhirToPlantUML(sd, { bg }),
@@ -67,6 +68,65 @@ export async function renderAll(config, { log = console.error, cacheDir = path.r
   await write(path.join(config.output, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
   if (failed) log(`warning: ${failed} diagrams could not be rendered`);
   return catalog;
+}
+
+/**
+ * The mapping diagrams (EHDS model and Belgian model side by side, an arrow per mapping line), for
+ * the mappings of a comparison report: written to <dir>/mappings/diagrams/, cached like the models.
+ * Sets mapping.diagram = { puml, svg } (paths under dir) on each mapping of the report.
+ */
+export async function renderMappings(config, report, dir, { log = console.error, cacheDir = path.resolve('.cache', 'diagrams'), remote = true } = {}) {
+  const catalog = await readCatalog(config.output);
+  const byKey = new Map(catalog.models.map((m) => [m.key, m]));
+  await mkdir(cacheDir, { recursive: true });
+  const todo = [];
+  const jobs = [];
+  for (const m of report.models) {
+    for (const g of m.mappings) {
+      const source = byKey.get(m.key);
+      const target = g.targetKey ? byKey.get(g.targetKey) : null;
+      if (!source || !target) continue;
+      let puml;
+      try {
+        puml = mappingToPlantUML({
+          source: await readModel(config.output, source),
+          target: await readModel(config.output, target),
+          lines: g.lines,
+          groupers: m.groupers ?? [],
+          sourceBg: stageColor(source.stage),
+          targetBg: stageColor(target.stage),
+        });
+      } catch (err) {
+        log(`  ${g.file}: ${err.message}`);
+        continue;
+      }
+      const base = `mappings/diagrams/${path.basename(g.file, '.json')}`;
+      const files = { puml: `${base}.puml`, svg: `${base}.svg` };
+      await write(path.join(dir, files.puml), puml);
+      const cached = path.join(cacheDir, `${createHash('sha1').update(puml).digest('hex')}.svg`);
+      jobs.push({ g, files, cached });
+      try {
+        await readFile(cached);
+      } catch {
+        todo.push({ key: cached, puml });
+      }
+    }
+  }
+  if (todo.length) {
+    log(`rendering ${todo.length} mapping diagrams with PlantUML (${jobs.length - todo.length} unchanged)`);
+    const results = await renderSvgBatch(todo, { remote });
+    for (const [cached, r] of results) if (r.svg) await writeFile(cached, r.svg);
+    for (const [cached, r] of results) if (r.error) log(`  ${path.basename(cached)}: ${r.error.split('\n')[0]}`);
+  }
+  for (const { g, files, cached } of jobs) {
+    try {
+      await write(path.join(dir, files.svg), await readFile(cached, 'utf8'));
+      g.diagram = files;
+    } catch {
+      g.diagram = { puml: files.puml, svg: null, error: 'not rendered' };
+    }
+  }
+  return report;
 }
 
 async function write(file, content) {

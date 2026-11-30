@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { runCompare } from './compare.js';
 import { loadCompositions } from './compositions.js';
 import { runProgress } from './progress.js';
-import { renderAll } from './render.js';
+import { renderAll, renderMappings } from './render.js';
 import { toMarkdown } from './report.js';
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -30,6 +30,7 @@ export async function buildSite(config, { log = console.error } = {}) {
   await cp(config.output, path.join(dir, 'data'), { recursive: true });
 
   const report = await runCompare(config);
+  await renderMappings(config, report, path.join(dir, 'data'), { log });
   await placeCatalog(path.join(dir, 'data', 'catalog.json'), report, await loadCompositions(config.compositions));
   report.repo = await repoInfo(config.mappings.dir);
   await copyCsvs(config.mappings.dir, path.join(dir, 'data', 'mappings'));

@@ -8,7 +8,7 @@ It is built as a static site, published on GitHub Pages and previewed locally.
 | Tab | What it shows |
 |---|---|
 | **Models** | EHDS and Belgian models and profiles, as a table or gallery, grouped by composition (the models that matter first), package, side or status, filtered by role. Each model opens with a **tree view**, the **PlantUML (modelgram)** diagram, the **UML class diagram**, the **PlantUML source** of both, and the **JSON**, plus its mappings. |
-| **Mappings** | Per EHDS model: the Belgian model it is mapped to, how much is mapped, has no equivalent or is open, the remarks, and whether either model changed since the mapping. Each mapping opens with both diagrams side by side and every line. |
+| **Mappings** | Per EHDS model: the Belgian model it is mapped to, how much is mapped, has no equivalent or is open, the remarks, and whether either model changed since the mapping. Each mapping opens with both diagrams side by side, or the **mapping diagram**, and every line. |
 | **Progress** | Elements decided over time (from the git history of `mappings/`), for all models, the focus and section models, or one composition, with the events where a mapping started or moved to another model version. |
 | **Profiles** | The same comparison for profiles, once the EHDS repository publishes them. |
 
@@ -137,6 +137,11 @@ each mapping links to its CSV (download, and edit on GitHub).
 
 Hand-written ConceptMaps (JSON, R4 or R5) anywhere in `mappings/` are read as well.
 
+**Mapping diagram**: on the site, each mapping can also be shown as one diagram - the EHDS model
+and the Belgian model as element trees, an arrow from each mapped EHDS element to its Belgian
+element: solid when mapped, dashed when partial (`inexact`) or still to confirm (`*TODO*` in the
+comment), grey when not mapped, groupers in italics. Its PlantUML can be downloaded.
+
 **Model changed**: a mapping is flagged when a model's version differs from the one recorded, or
 the model was published after the ConceptMap's `date`. **Problems** lists mapped elements that do
 not exist (any more) on either side, Belgian models that were not fetched, and ConceptMaps whose
@@ -174,9 +179,10 @@ src/
   fetch.js            both sides -> data/catalog.json + StructureDefinitions
   diagrams/
     modelgram.js      StructureDefinition -> PlantUML, modelgram style (from CareSets)
+    mapping.js        mapping -> PlantUML: both models, an arrow per mapping line
     uml.js            StructureDefinition -> PlantUML UML class diagram
     plantuml.js       PlantUML -> SVG (local jar, batched; plantuml.com fallback)
-  render.js           diagrams for every model, cached
+  render.js           diagrams for every model and mapping, cached
   mappings.js         ConceptMaps: read
   csv-mappings.js     mapping CSVs -> ConceptMaps, checks
   compare.js          mappings vs models, both sides

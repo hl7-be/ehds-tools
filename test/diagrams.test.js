@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { completeDifferential, fhirToPlantUML } from '../src/diagrams/modelgram.js';
+import { mappingToPlantUML } from '../src/diagrams/mapping.js';
 import { fhirToUml } from '../src/diagrams/uml.js';
 
 const sd = {
@@ -69,4 +70,47 @@ test('modelgram: parents and cardinalities missing from the differential come fr
   assert.match(puml, /\n {2}\|_ \/\/reaction\/\/ 0\.\.\* {2}\n {4}\|_ onset 0\.\.1/);
   assert.doesNotMatch(puml, /subject/); // not in the differential
   assert.equal(completeDifferential({ differential: ehds.differential }).length, 4); // no snapshot: as is
+});
+
+const be = {
+  resourceType: 'StructureDefinition',
+  name: 'BeModelAllergy',
+  kind: 'logical',
+  baseDefinition: 'http://hl7.org/fhir/StructureDefinition/Base',
+  snapshot: {
+    element: [
+      { id: 'BeModelAllergy', path: 'BeModelAllergy' },
+      { id: 'BeModelAllergy.id', path: 'BeModelAllergy.id', min: 0, max: '1', base: { path: 'Element.id' } },
+      { id: 'BeModelAllergy.patient', path: 'BeModelAllergy.patient', min: 1, max: '1' },
+      { id: 'BeModelAllergy.note', path: 'BeModelAllergy.note', min: 0, max: '1' },
+      { id: 'BeModelAllergy.reactions', path: 'BeModelAllergy.reactions', min: 0, max: '*' },
+      { id: 'BeModelAllergy.reactions.onset', path: 'BeModelAllergy.reactions.onset', min: 0, max: '1' },
+      { id: 'BeModelAllergy.reactions.note', path: 'BeModelAllergy.reactions.note', min: 0, max: '1' },
+    ],
+  },
+};
+const line = (code, status, targets = []) => ({ code, status, targets });
+
+test('mapping diagram: both models as trees, an arrow per mapped line, grey when not mapped', () => {
+  const puml = mappingToPlantUML({
+    source: ehds,
+    target: be,
+    groupers: ['EHDSAllergy.header'],
+    lines: [
+      line('EHDSAllergy.header.subject', 'mapped', [{ code: 'BeModelAllergy.patient', relationship: 'equivalent' }]),
+      line('EHDSAllergy.header.identifier', 'no-map', [{ relationship: 'unmatched' }]),
+      line('EHDSAllergy.note', 'mapped', [{ code: 'BeModelAllergy.reactions.note', relationship: 'inexact' }]),
+      line('EHDSAllergy.reaction.onset', 'mapped', [{ code: 'BeModelAllergy.reactions.onset', relationship: 'equivalent', comment: '*TODO* check' }]),
+    ],
+  });
+  assert.match(puml, /class "\*\*EHDSAllergy\*\* \(EHDSDataSet\)" as EHDS /);
+  const F = '<font:Courier New>';
+  assert.ok(puml.includes(`\n${F}├─ </font><i>header</i> 1..1\n${F}│  ├─ </font>subject 1..1\n${F}│  └─ </font><color:gray>identifier 0..*</color>\n`));
+  assert.ok(puml.includes(`\n${F}└─ </font>reaction 0..*\n${F}   └─ </font>onset 0..1\n`)); // parent of a mapped element is not grey
+  assert.doesNotMatch(puml, /BeModelAllergy\.id|<color:gray>id /); // inherited technical elements left out
+  assert.ok(puml.includes(`${F}   └─ </font>reactions.note 0..1\n`)); // a name used twice is drawn with its parent
+  assert.match(puml, /\nEHDS::subject -r-> BE::patient\n/);
+  assert.match(puml, /\nEHDS::note \.r\.> BE::reactions\.note\n/); // inexact: dashed
+  assert.match(puml, /\nEHDS::onset \.r\.> BE::onset\n/); // TODO: dashed
+  assert.ok(puml.includes(`${F}├─ </font><color:gray>note 0..1</color>\n`)); // Belgian note: not a target
 });
