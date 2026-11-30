@@ -1,0 +1,562 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSObservation--BeModelClinicalObservation",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSObservation--BeModelClinicalObservation",
+  "name": "EHDSObservationBeModelClinicalObservation",
+  "title": "EHDSObservation to BeModelClinicalObservation",
+  "status": "draft",
+  "date": "2026-11-30T09:24:24.437Z",
+  "description": "Generated from mappings/EHDSObservation--BeModelClinicalObservation.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSObservation|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelClinicalObservation|1.4.0",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSObservation",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelClinicalObservation",
+      "targetVersion": "1.4.0",
+      "element": [
+        {
+          "code": "EHDSObservation.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.patient",
+              "display": "The patient that this observation is about",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.header.identifier",
+          "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.identifier",
+              "display": "Unique identifier for the observation",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.recorder",
+              "display": "Person, organisation or device that recorded the observation",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.recordedDate",
+              "display": "Date when the observation was recorded",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.header.status",
+          "display": "Status of the resource.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.status",
+              "display": "The status of the result value.",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.header.directSubject[x]",
+          "display": "The direct subject of the observation if different from the patient (subject of care), e.g. an observation of an implanted device. Additional types of subjects may be allowed in implementations.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No direct subject: a Belgian observation is always about the patient."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.observationDate[x]",
+          "display": "Clinically relevant time or time period for the observation.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.observationDate[x]",
+              "display": "Date or period of the observation",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.type",
+          "display": "Observation type that indicates what was observed.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.code",
+              "display": "Describes what was observed. Sometimes this is called the observation 'name'",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.originalName",
+          "display": "Original (conventional) name of the observation as used in the local laboratory or clinical system.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No original name; the code text can carry it."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.method",
+          "display": "Observation method (measurement principle) to obtain the result.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No method in BeModelClinicalObservation."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.specimen",
+          "display": "Specimen used for this observation.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.specimen",
+              "display": "The specimen that was used when this observation was made",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.order",
+          "display": "Identifies order and order placer this observation belongs to.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.request",
+              "display": "The request that this observation is fulfilling",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.performer[x]",
+          "display": "Performer of the observation.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.performer",
+              "display": "The professional that performed the observation",
+              "equivalence": "equivalent",
+              "comment": "0..* -> 0..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.bodySite",
+          "display": "Anatomic location and laterality where the observation was performed.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.bodySite",
+              "display": "The site on the subject's body where the observation was made (i.e. the target site)",
+              "equivalence": "equivalent",
+              "comment": "EHDSBodyStructure -> BeModelBodySite."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.result.value[x]",
+          "display": "Value of the observation result, expressed in a data type appropriate to the observation.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.value[x]",
+              "display": "The value of the observation - typically a code, an amount or a date",
+              "equivalence": "equivalent",
+              "comment": "value[x] also allows boolean, integer, time, dateTime, Period."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.result.uncertainty",
+          "display": "Information on the type of measurement uncertainty associated with the observation result and, where needed, the uncertainty interval.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No measurement uncertainty."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.result.uncertainty.value",
+          "display": "The numerical value of the measurement uncertainty.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No measurement uncertainty."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.result.uncertainty.type",
+          "display": "Probability Distribution Type for uncertainty.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No measurement uncertainty."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.result.dataAbsentReason",
+          "display": "Provides a reason why the expected value in the element Observation.result.value[x] is missing.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No data absent reason."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.referenceRange",
+          "display": "Reference range, multiple reference ranges of different types may be provided. Provides guide for interpretation of the result.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.referenceRange",
+              "display": "Guidance on how to interpret the value by comparison to a normal or recommended range",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.referenceRange.low",
+          "display": "Low limit of the reference range.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.referenceRange.low",
+              "display": "Low Range, if relevant",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.referenceRange.high",
+          "display": "High limit of the reference range.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.referenceRange.high",
+              "display": "High Range, if relevant",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.referenceRange.normalValue",
+          "display": "Normal value, if relevant for the reference range.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Only low and high in the Belgian reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.referenceRange.type",
+          "display": "Type of reference range.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Only low and high in the Belgian reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.referenceRange.appliesTo",
+          "display": "Codes to indicate the target population (e.g. in the case of a particular sex or race) to which this reference range applies.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Only low and high in the Belgian reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.referenceRange.age",
+          "display": "Age range to which this reference range applies, if applicable.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Only low and high in the Belgian reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.referenceRange.text",
+          "display": "Text-based reference range.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Only low and high in the Belgian reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.interpretation",
+          "display": "Result interpretation, e.g. in comparison with reference ranges.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.interpretation",
+              "display": "A categorical assessment of an observation value",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.note",
+          "display": "Free text notes by the health professional.",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.note",
+              "display": "Comments about the observation or the results",
+              "equivalence": "equivalent",
+              "comment": "EHDS string 0..1 -> Annotation (text)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component",
+          "display": "Component if the observation consists of multiple sub-observations (e.g. blood pressure).",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.member",
+              "display": "Other observations that are part of this observation",
+              "equivalence": "inexact",
+              "comment": "No components: the Belgian model groups member observations instead."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.type",
+          "display": "Type of the component observation.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.originalName",
+          "display": "Original (user-friendly) name of the observation as used in the local laboratory or clinical system.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.result",
+          "display": "Result of the observation including text, numeric, coded and other types of results of the measurement and measurement certainty. Content of the observation result may vary depending on the type of observation.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.result.value[x]",
+          "display": "Value of the observation result, expressed in a data type appropriate to the observation.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.result.uncertainty",
+          "display": "Information on the type of measurement uncertainty associated with the observation result and, where needed, the uncertainty interval.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.result.uncertainty.value",
+          "display": "The numerical value of the measurement uncertainty.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.result.uncertainty.type",
+          "display": "Probability Distribution Type for uncertainty",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.result.dataAbsentReason",
+          "display": "Provides a reason why the expected value in the element component.result.value[x] is missing.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.referenceRange",
+          "display": "Reference range, multiple reference ranges of different types may be provided. Provides guide for interpretation of the result.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.referenceRange.low",
+          "display": "Low limit of the reference range.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.referenceRange.high",
+          "display": "High limit of the reference range.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.referenceRange.normalValue",
+          "display": "Normal value, if relevant for the reference range.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.referenceRange.type",
+          "display": "Type of reference range.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.referenceRange.appliesTo",
+          "display": "Codes to indicate the target population to which this reference range applies.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.referenceRange.age",
+          "display": "Age range to which this reference range applies, if applicable.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.referenceRange.text",
+          "display": "Text-based reference range.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.component.interpretation",
+          "display": "Result interpretation, e.g. in comparison with reference ranges.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.derivedFrom[x]",
+          "display": "Reference to the related resource from which the observation has been made. For example, a calculated anion gap or a fetal measurement based on an ultrasound image.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No derived-from in BeModelClinicalObservation."
+            }
+          ]
+        },
+        {
+          "code": "EHDSObservation.hasMember[x]",
+          "display": "Member of the observation group that this observation forms (e.g. in the case of a test battery, a panel of tests, a set of vital sign measurements).",
+          "target": [
+            {
+              "code": "BeModelClinicalObservation.member",
+              "display": "Other observations that are part of this observation",
+              "equivalence": "equivalent",
+              "comment": "Members are BeModelClinicalObservation only (no laboratory observation)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

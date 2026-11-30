@@ -1,11 +1,12 @@
-import { spawn } from 'node:child_process';
-import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { execFile, spawn } from 'node:child_process';
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runCompare } from './compare.js';
+import { loadCompositions } from './compositions.js';
 import { runProgress } from './progress.js';
-import { renderAll } from './render.js';
+import { renderAll, renderMappings } from './render.js';
 import { toMarkdown } from './report.js';
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
@@ -13,9 +14,11 @@ const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 
 /**
  * Build the static site published on GitHub Pages (and previewed with `serve`):
  *   index.html, app.js, styles.css, ehds.css     the front end (public/)
- *   data/catalog.json                            every model and profile, both sides
+ *   data/catalog.json                            every model and profile, both sides, with its
+ *                                                place (tier, compositions, tags: compositions.json)
  *   data/{ehds,be}/models|diagrams/...           StructureDefinitions, PlantUML, SVG
  *   data/comparison.json|.md                     the mappings compared with the models
+ *   data/mappings/*.csv                          the mapping CSVs, for download
  *   data/progress.json                           mapping progress over time (git history)
  */
 export async function buildSite(config, { log = console.error } = {}) {
@@ -27,6 +30,10 @@ export async function buildSite(config, { log = console.error } = {}) {
   await cp(config.output, path.join(dir, 'data'), { recursive: true });
 
   const report = await runCompare(config);
+  await renderMappings(config, report, path.join(dir, 'data'), { log });
+  await placeCatalog(path.join(dir, 'data', 'catalog.json'), report, await loadCompositions(config.compositions));
+  report.repo = await repoInfo(config.mappings.dir);
+  await copyCsvs(config.mappings.dir, path.join(dir, 'data', 'mappings'));
   await writeFile(path.join(dir, 'data', 'comparison.json'), JSON.stringify(report, null, 2) + '\n');
   await writeFile(path.join(dir, 'data', 'comparison.md'), toMarkdown(report));
   const progress = await runProgress(config, { log });
@@ -35,6 +42,50 @@ export async function buildSite(config, { log = console.error } = {}) {
   await writeFile(path.join(dir, '.nojekyll'), '');
   log(`site written to ${dir}`);
   return report;
+}
+
+async function copyCsvs(from, to) {
+  let files = [];
+  try {
+    files = (await readdir(from)).filter((f) => f.toLowerCase().endsWith('.csv'));
+  } catch {}
+  if (!files.length) return;
+  await mkdir(to, { recursive: true });
+  for (const f of files) await cp(path.join(from, f), path.join(to, f));
+}
+
+/**
+ * Where the mappings live on GitHub, for the "edit on GitHub" links: from the Actions
+ * environment, else from the git remote and branch. Null when unknown.
+ */
+async function repoInfo(mappingsDir) {
+  const git = (...args) =>
+    new Promise((resolve) => execFile('git', args, { cwd: mappingsDir, windowsHide: true }, (err, out) => resolve(err ? null : out.trim())));
+  const root = await git('rev-parse', '--show-toplevel');
+  if (!root) return null;
+  const mappingsPath = path.relative(root, mappingsDir).split(path.sep).join('/');
+  let url = process.env.GITHUB_REPOSITORY ? `${process.env.GITHUB_SERVER_URL ?? 'https://github.com'}/${process.env.GITHUB_REPOSITORY}` : null;
+  if (!url) {
+    const remote = await git('remote', 'get-url', 'origin');
+    const m = remote && /github\.com[:/]([^/]+\/[^/.]+?)(\.git)?$/.exec(remote);
+    url = m ? `https://github.com/${m[1]}` : null;
+  }
+  const branch = process.env.GITHUB_REF_NAME || (await git('rev-parse', '--abbrev-ref', 'HEAD'));
+  return url ? { url, branch: branch === 'HEAD' ? null : branch, mappingsPath } : null;
+}
+
+/** Write the compositions into the site's catalog: place on every model, the compositions list. */
+async function placeCatalog(file, report, compositions) {
+  const catalog = JSON.parse(await readFile(file, 'utf8'));
+  const ehds = new Map(report.models.map((m) => [m.key, m.place]));
+  for (const m of catalog.models) {
+    const place = m.side === 'ehds' ? ehds.get(m.key) : report.placedTargets?.[m.key];
+    const tags = [...new Set([...(place?.tags ?? []), ...(compositions.tags[m.name] ?? compositions.tags[m.id] ?? [])])];
+    m.place = place ? { ...place, tags, inherited: m.side !== 'ehds' } : { tier: null, compositions: [], tags };
+  }
+  catalog.compositions = report.compositions.map(({ id, title, description, sections }) => ({ id, title, description, sections }));
+  catalog.unknownPlacements = report.unknownPlacements;
+  await writeFile(file, JSON.stringify(catalog, null, 2) + '\n');
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };

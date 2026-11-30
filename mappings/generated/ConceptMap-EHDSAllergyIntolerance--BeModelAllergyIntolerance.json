@@ -1,0 +1,230 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSAllergyIntolerance--BeModelAllergyIntolerance",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSAllergyIntolerance--BeModelAllergyIntolerance",
+  "name": "EHDSAllergyIntoleranceBeModelAllergyIntolerance",
+  "title": "EHDSAllergyIntolerance to BeModelAllergyIntolerance",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.506Z",
+  "description": "Generated from mappings/EHDSAllergyIntolerance--BeModelAllergyIntolerance.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSAllergyIntolerance|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/allergy/StructureDefinition/be-model-allergyintolerance|1.2.1",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSAllergyIntolerance",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/allergy/StructureDefinition/be-model-allergyintolerance",
+      "targetVersion": "1.2.1",
+      "element": [
+        {
+          "code": "EHDSAllergyIntolerance.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.patient",
+              "display": "The person that has the allergy",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.header.identifier",
+          "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No identifier yet - to be added (identifier 0..*)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.recorder",
+              "display": "Who recorded the allergy",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. See also asserter."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.recordedDate",
+              "display": "when the allergy/intolerance was recorded",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.header.status",
+          "display": "Current status of the allergy or intolerance, for example whether it is active, inactive or resolved.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.status.clinicalStatus",
+              "display": "The status of the allergy - if it is active or resolved",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.type",
+          "display": "Type of propensity (indicating allergy or intolerance). The type element may be omitted from the resource when there is insufficient information to classify the reaction as either an allergy or an intolerance.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.type",
+              "display": "The Type - whether it is an allergy or intolerance",
+              "equivalence": "equivalent",
+              "comment": "CodeableConcept -> code (allergy | intolerance)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.agentOrAllergen",
+          "display": "Code that identifies the substance, pharmaceutical product or group of medications the person is allergic or intolerant to.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.code",
+              "display": "The substance that the person is allergic to",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.note",
+          "display": "Free text notes by the health professional.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.note",
+              "display": "Additional text note about the allergy or intolerance",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.criticality",
+          "display": "Estimate of the potential clinical harm, or seriousness, of a reaction to an identified substance.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No criticality in BeModelAllergyIntolerance."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.certainty",
+          "display": "Assertion about the certainty associated with a propensity, or potential risk, of a reaction to the identified substance. Evidence of condition (diagnostic, clinical or both).",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.status.verificationStatus",
+              "display": "The verification status of the allergy - if it is confirmed or suspected or refuted",
+              "equivalence": "inexact",
+              "comment": "Certainty of the propensity vs verification status; 0..1 -> 1..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.onsetDate",
+          "display": "When allergy or intolerance was identified.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Only per reaction (reactions.onset)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.endDate",
+          "display": "Date of resolution of the allergy or intolerance (e.g. when the clinician deemed that there is no longer any need to track the underlying condition).",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No end or resolution date; status.clinicalStatus tells whether it is resolved."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.reaction",
+          "display": "Adverse reaction events linked to exposure to substance.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.reactions",
+              "display": "known past reactions to the allergen",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.reaction.substance",
+          "display": "Specific substance or pharmaceutical product considered responsible for the reaction episode in which the allergy or intolerance was detected.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No substance per reaction; the allergen is in code."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.reaction.manifestation",
+          "display": "Description of the clinical manifestation of the allergic reaction.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.reactions.manifestation",
+              "display": "How the reaction manifested itself",
+              "equivalence": "equivalent",
+              "comment": "0..* -> 1..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.reaction.severity",
+          "display": "Severity of the clinical manifestation of the allergic reaction.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No severity per reaction."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAllergyIntolerance.reaction.onset",
+          "display": "Date and time of the onset of the reaction.",
+          "target": [
+            {
+              "code": "be-model-allergyintolerance.reactions.onset",
+              "display": "Manifestation date",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSCondition--BeModelProblem",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSCondition--BeModelProblem",
+  "name": "EHDSConditionBeModelProblem",
+  "title": "EHDSCondition to BeModelProblem",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.510Z",
+  "description": "Generated from mappings/EHDSCondition--BeModelProblem.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSCondition|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelProblem|1.4.0",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSCondition",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelProblem",
+      "targetVersion": "1.4.0",
+      "element": [
+        {
+          "code": "EHDSCondition.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelProblem.subject",
+              "display": "Patient",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class). Named subject in BeModelProblem (issue: rename to patient)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.header.identifier",
+          "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
+          "target": [
+            {
+              "code": "BeModelProblem.identifier",
+              "display": "Business Identifier",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "BeModelProblem.recorder",
+              "display": "Recorder",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. recorder is an Identifier in BeModelProblem (issue: Reference); see also asserter."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "BeModelProblem.recordedDate",
+              "display": "Recorded Date",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.header.status",
+          "display": "Status of the condition/problem, e.g. active, resolved, inactive.",
+          "target": [
+            {
+              "code": "BeModelProblem.clinicalStatus",
+              "display": "Clinical Status",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.code",
+          "display": "Code identifying the condition, problem or diagnosis.",
+          "target": [
+            {
+              "code": "BeModelProblem.code",
+              "display": "Code",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.onsetDate",
+          "display": "Estimated or actual date the problem/condition began.",
+          "target": [
+            {
+              "code": "BeModelProblem.onset[x]",
+              "display": "Onset",
+              "equivalence": "wider",
+              "comment": "onset[x] also allows Period, Range, Age and string."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.endDate",
+          "display": "The date or estimated date that the condition resolved or went into remission.",
+          "target": [
+            {
+              "code": "BeModelProblem.abatement[x]",
+              "display": "Abatement",
+              "equivalence": "wider",
+              "comment": "abatement[x] also allows Period, Range, Age and string."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.category",
+          "display": "Category of the problem (e.g. POA – present on admission, hospital-acquired condition (HAC) and other categorisations).",
+          "target": [
+            {
+              "code": "BeModelProblem.category",
+              "display": "Category",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.resolutionCircumstances",
+          "display": "Describes the reason for which the status of the problem changed from current to inactive (e.g. surgical procedure, medical treatment).",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No element for the resolution circumstances; can go in note."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.severity",
+          "display": "A subjective assessment of the severity of the condition.",
+          "target": [
+            {
+              "code": "BeModelProblem.severity",
+              "display": "Severity",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.bodySite",
+          "display": "The anatomical location including laterality where this condition manifests itself.",
+          "target": [
+            {
+              "code": "BeModelProblem.bodySite",
+              "display": "Body Site",
+              "equivalence": "equivalent",
+              "comment": "EHDSBodyStructure -> BeModelBodySite (location, laterality, topography)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.stage",
+          "display": "Stage or grade, usually assessed formally using a specific staging, grading or classification system, such as Tumor, Node, Metastasis (TNM), International Classification of Diseases for Oncology (ICD-O) or Breast Imaging Reporting and Data Systems (BI-RADS). Multiple assessment systems may be used.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No stage or grade in BeModelProblem."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.diagnosisAssertionStatus",
+          "display": "Assertion about the certainty associated with a diagnosis. Evidence of condition (diagnostic, clinical or both).",
+          "target": [
+            {
+              "code": "BeModelProblem.verificationStatus",
+              "display": "Verification Status",
+              "equivalence": "inexact",
+              "comment": "Certainty of the diagnosis vs verification status (confirmed, provisional, ...)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.specialistContact",
+          "display": "Health professional who may be specifically related to the problem, as a preferred contact.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No preferred contact in BeModelProblem."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.externalResource",
+          "display": "External resource which may be specifically related to the problem, for example a link to a guideline on a specific rare disease problem.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No external resource in BeModelProblem."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCondition.note",
+          "display": "Free text note by the health professional.",
+          "target": [
+            {
+              "code": "BeModelProblem.note",
+              "display": "Note",
+              "equivalence": "equivalent",
+              "comment": "EHDS string 0..1 -> Annotation (text)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { packageDate } from './catalog.js';
 import { download, readFhirPackage } from './package-reader.js';
 
@@ -6,6 +8,7 @@ import { download, readFhirPackage } from './package-reader.js';
  *   release  packageId, version ('latest' or a specific one)  -> packages.fhir.org
  *   ci       from (a build.fhir.org address) or repo + branch  -> build.fhir.org
  *   url      one StructureDefinition JSON
+ *   file     one StructureDefinition JSON on disk (path), e.g. a model not published yet
  * Optional on any: package (grouping label), names (only these models).
  */
 
@@ -21,6 +24,8 @@ export function describe(entry) {
       return `ci ${entry.from ?? `${entry.owner ?? DEFAULT_OWNER}/${entry.repo}@${entry.branch ?? 'default'}`}`;
     case 'url':
       return `url ${entry.url}`;
+    case 'file':
+      return `file ${entry.path}`;
     default:
       return `unknown kind ${entry.kind}`;
   }
@@ -77,7 +82,14 @@ export async function fetchBelgianSource(entry, { fetchImpl = fetch, log = conso
     return result(entry, null, [sd], { type: 'url', url: entry.url });
   }
 
-  throw new Error(`Unknown source kind "${entry.kind}" (use release, ci or url)`);
+  if (entry.kind === 'file') {
+    if (!entry.path) throw new Error(`file source needs "path": ${JSON.stringify(entry)}`);
+    const sd = JSON.parse(await readFile(path.resolve(entry.path), 'utf8'));
+    if (sd.resourceType !== 'StructureDefinition') throw new Error(`${entry.path}: not a StructureDefinition`);
+    return result(entry, null, [sd], { type: 'file', url: entry.path.split(path.sep).join('/') });
+  }
+
+  throw new Error(`Unknown source kind "${entry.kind}" (use release, ci, url or file)`);
 }
 
 function result(entry, manifest, resources, source, igUrl) {

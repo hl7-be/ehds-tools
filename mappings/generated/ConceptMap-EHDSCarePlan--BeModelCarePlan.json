@@ -1,0 +1,165 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSCarePlan--BeModelCarePlan",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSCarePlan--BeModelCarePlan",
+  "name": "EHDSCarePlanBeModelCarePlan",
+  "title": "EHDSCarePlan to BeModelCarePlan",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.508Z",
+  "description": "Generated from mappings/EHDSCarePlan--BeModelCarePlan.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSCarePlan|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/patient-care/StructureDefinition/BeModelCarePlan|1.1.0",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSCarePlan",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/patient-care/StructureDefinition/BeModelCarePlan",
+      "targetVersion": "1.1.0",
+      "element": [
+        {
+          "code": "EHDSCarePlan.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelCarePlan.subject",
+              "display": "Who care plan is for",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class). 1..1 -> 0..1; named subject in BeModelCarePlan."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.header.identifier",
+          "display": "Identifier for the care plan.",
+          "target": [
+            {
+              "code": "BeModelCarePlan.identifier",
+              "display": "Identifiers assigned to this care plan",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "BeModelCarePlan.author",
+              "display": "Who is responsible for plan",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). Who is responsible for the plan."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No record date in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.header.status",
+          "display": "Status of the resource.",
+          "target": [
+            {
+              "code": "BeModelCarePlan.status",
+              "display": "status of the care plan",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.title",
+          "display": "Human-friendly name for the care plan.",
+          "target": [
+            {
+              "code": "BeModelCarePlan.name",
+              "display": "Human-readable name for the care plan",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.description",
+          "display": "A description of the scope and nature of the plan.",
+          "target": [
+            {
+              "code": "BeModelCarePlan.description",
+              "display": "Description of the care plan",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.period",
+          "display": "Indicates when the plan did (or is intended to) come into effect and end.",
+          "target": [
+            {
+              "code": "BeModelCarePlan.period",
+              "display": "Time period plan covers",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.conditionAddressed[x]",
+          "display": "Conditions, problems, concerns, diagnoses, etc. whose management, mitigation or management and mitigation are handled by this plan.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No conditions addressed in BeModelCarePlan."
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.activity[x]",
+          "display": "The details of the proposed activity represented in a specific resource.",
+          "extension": [
+            {
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "*TODO* No activity in BeModelCarePlan - are activities BeModelTask?"
+            }
+          ]
+        },
+        {
+          "code": "EHDSCarePlan.goal[x]",
+          "display": "Describes the intended objective of carrying out the care plan.",
+          "target": [
+            {
+              "code": "BeModelCarePlan.goal",
+              "display": "Expressed goals that this care plan is intended to achieve",
+              "equivalence": "inexact",
+              "comment": "CodeableConcept or string -> Reference (BeModelGoal)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

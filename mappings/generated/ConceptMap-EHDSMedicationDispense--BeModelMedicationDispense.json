@@ -1,0 +1,194 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSMedicationDispense--BeModelMedicationDispense",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSMedicationDispense--BeModelMedicationDispense",
+  "name": "EHDSMedicationDispenseBeModelMedicationDispense",
+  "title": "EHDSMedicationDispense to BeModelMedicationDispense",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.518Z",
+  "description": "Generated from mappings/EHDSMedicationDispense--BeModelMedicationDispense.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSMedicationDispense|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BeModelMedicationDispense|1.1.1",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSMedicationDispense",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BeModelMedicationDispense",
+      "targetVersion": "1.1.1",
+      "element": [
+        {
+          "code": "EHDSMedicationDispense.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.patient",
+              "display": "The person for which the medication is dispensed",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.header.identifier",
+          "display": "Business identifier for the dispensation.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.identifier",
+              "display": "The business identifier(s) for the medication dispense record",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class). 1..* -> 0..*."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.header.author[x]",
+          "display": "Author of the document.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.dispenser.dispenser",
+              "display": "Reference to person that performed the recording or reporting",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). The dispenser (see also dispenser.organization)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.header.date",
+          "display": "Date and time of issuance of the dispensation record.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.recordedDate",
+              "display": "The date (or date+time) when the dispense was recorded",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class). Issuance of the dispensation record vs when it was recorded; see also dispenseDate."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.header.status",
+          "display": "The status of the dispensation, e.g. completed, declined, entered-in-error.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.status",
+              "display": "The status of the dispense record",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). CodeableConcept -> code."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.header.language",
+          "display": "Language in which the document is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.dispenseLocation",
+          "display": "Location of dispense.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.dispenser.organization",
+              "display": "Reference to person that performed the recording or reporting",
+              "equivalence": "inexact",
+              "comment": "The organisation (pharmacy) where it was dispensed."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.receiver[x]",
+          "display": "Identification of the person who received the dispensed medicinal products, especially when it was not the patient. When not present, it is assumed that the patient is the receiver.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No receiver in BeModelMedicationDispense."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.relatedRequest",
+          "display": "Identifier of the prescription item the dispensation is related to.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.prescription.prescription",
+              "display": "The prescription identification",
+              "equivalence": "inexact",
+              "comment": "Identifier of the prescription item -> Reference to the prescription."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.medication",
+          "display": "Exact dispensed product. If multiple medicinal products are dispensed together, multiple dispensation records shall be created.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.dispensedItem.product",
+              "display": "The product that was dispensed - coded or not (e.g. for magistral preparations)",
+              "equivalence": "equivalent",
+              "comment": "EHDSMedication -> CodeableConcept."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.dispensedQuantity",
+          "display": "Number of dispensed packages if the package size is known, or number of smaller items/units, depending on the medicinal product dispensed. A unit shall be provided.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.dispensedItem.quantityDispensed",
+              "display": "The amount of product that was dispensed",
+              "equivalence": "equivalent",
+              "comment": "1..1 -> 0..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.substitutionOccurred",
+          "display": "Whether substitution was made by the dispenser. Definition of substitution is specific to the jurisdiction.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No substitution flag."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.dosageInstructions",
+          "display": "Dosage and administration instructions for the dispensed medicinal product. These instructions may deviate from the instructions included in the prescription.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.dispensedItem.dosage",
+              "display": "The structured dosage or text instructions for use",
+              "equivalence": "equivalent",
+              "comment": "EHDSDosage -> Dosage."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationDispense.note",
+          "display": "Additional information or comments.",
+          "target": [
+            {
+              "code": "BeModelMedicationDispense.note",
+              "display": "Additional information about the dispense - this can be relevant history, any remarks by the patient or professional, etc.",
+              "equivalence": "equivalent",
+              "comment": "EHDS string 0..1 -> Annotation (text)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

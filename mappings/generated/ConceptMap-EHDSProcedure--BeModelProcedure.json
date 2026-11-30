@@ -1,0 +1,222 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSProcedure--BeModelProcedure",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSProcedure--BeModelProcedure",
+  "name": "EHDSProcedureBeModelProcedure",
+  "title": "EHDSProcedure to BeModelProcedure",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.528Z",
+  "description": "Generated from mappings/EHDSProcedure--BeModelProcedure.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSProcedure|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelProcedure|1.4.0",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSProcedure",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelProcedure",
+      "targetVersion": "1.4.0",
+      "element": [
+        {
+          "code": "EHDSProcedure.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelProcedure.patient",
+              "display": "The patient that is the subject of the procedure.",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.header.identifier",
+          "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
+          "target": [
+            {
+              "code": "BeModelProcedure.identifier",
+              "display": "Unique identifier for the procedure",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "BeModelProcedure.recorder",
+              "display": "Person, organization or device that recorded the procedure.",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "BeModelProcedure.recordedDate",
+              "display": "Date of the last modification/recording of the procedure",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.header.status",
+          "display": "Status of the procedure, e.g. completed, on hold, stopped.",
+          "target": [
+            {
+              "code": "BeModelProcedure.status",
+              "display": "Procedure status (not-done, stopped, completed, entered-in-error). Note: 'not-done' is out of scope as it implies planning. Business Rule: 'completed' by default",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.code",
+          "display": "Concept code and display name identifying the type of procedure.",
+          "target": [
+            {
+              "code": "BeModelProcedure.code",
+              "display": "Identification of the procedure (SNOMED-CT Procedure concept)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.procedureDate[x]",
+          "display": "Date and time of the procedure or interval of its performance.",
+          "target": [
+            {
+              "code": "BeModelProcedure.performedDate[x]",
+              "display": "Date or period when the procedure was actually performed",
+              "equivalence": "equivalent",
+              "comment": "0..1 -> 1..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.performer",
+          "display": "Actors who performed the procedure (only main responsible actors required).",
+          "target": [
+            {
+              "code": "BeModelProcedure.performer",
+              "display": "Person who performed the procedure.",
+              "equivalence": "equivalent",
+              "comment": "0..* -> 0..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.bodySite",
+          "display": "Target body site of the procedure.",
+          "target": [
+            {
+              "code": "BeModelProcedure.bodySite",
+              "display": "The site on the patient's body where the procedure was performed",
+              "equivalence": "equivalent",
+              "comment": "0..* -> 0..1; EHDSBodyStructure -> BeModelBodySite."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.reason[x]",
+          "display": "The reason for performing the procedure.This may be expressed as a coded concept or as a reference to a specific condition, observation or procedure that describes the reason.",
+          "target": [
+            {
+              "code": "BeModelProcedure.reason.reasonCode",
+              "display": "Coded reason why the procedure is performed",
+              "equivalence": "equivalent",
+              "comment": "The coded reason."
+            },
+            {
+              "code": "BeModelProcedure.reason.reasonReference",
+              "display": "Reference to the condition, observation or procedure that is the reason",
+              "equivalence": "equivalent",
+              "comment": "The condition, observation or procedure."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.outcome",
+          "display": "The immediate result of the procedure (e.g. successful, unsuccessful). This does not include assessment over a longer period of time.",
+          "target": [
+            {
+              "code": "BeModelProcedure.outcome",
+              "display": "Result of the procedure execution. Example: Partial success, Success, Unsuccessful",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.complication",
+          "display": "Complication that occurred during the procedure, or in the immediate post-procedure period.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No complication in BeModelProcedure."
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.deviceUsed",
+          "display": "Device used to perform the procedure.",
+          "target": [
+            {
+              "code": "BeModelProcedure.usedDevice",
+              "display": "Devices or materials used temporarily during the procedure. For example: surgical robot, intraoperative imaging, neuronavigation. This also includes substances such as gels. Standard small instruments such as scalpels and syringes are not recorded",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.focalDevice",
+          "display": "Device that is implanted, removed or otherwise manipulated (calibration, battery replacement, fitting a prosthesis, attaching a wound vac, etc.) as a focal portion of the procedure.",
+          "target": [
+            {
+              "code": "BeModelProcedure.focalDevice[x]",
+              "display": "Implanted or manipulated device",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSProcedure.note",
+          "display": "Free text notes by the health professional.",
+          "target": [
+            {
+              "code": "BeModelProcedure.note",
+              "display": "Additional information about the procedure",
+              "equivalence": "equivalent",
+              "comment": "EHDS string 0..1 -> Annotation (text)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

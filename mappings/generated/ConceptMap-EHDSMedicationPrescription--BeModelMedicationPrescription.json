@@ -1,0 +1,345 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSMedicationPrescription--BeModelMedicationPrescription",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSMedicationPrescription--BeModelMedicationPrescription",
+  "name": "EHDSMedicationPrescriptionBeModelMedicationPrescription",
+  "title": "EHDSMedicationPrescription to BeModelMedicationPrescription",
+  "status": "draft",
+  "date": "2026-11-30T09:24:24.432Z",
+  "description": "Generated from mappings/EHDSMedicationPrescription--BeModelMedicationPrescription.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSMedicationPrescription|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BeModelMedicationPrescription|1.1.1",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSMedicationPrescription",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BeModelMedicationPrescription",
+      "targetVersion": "1.1.1",
+      "element": [
+        {
+          "code": "EHDSMedicationPrescription.header.subject",
+          "display": "The person for whom a medicinal product is prescribed/ordered.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.patient",
+              "display": "The person for whom the medication is prescribed/ordered",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.header.identifier",
+          "display": "Business identifier(s) for the prescription.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.identifier",
+              "display": "Business identifier(s) for the prescription",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class). EHDS: the whole prescription (all its items); Belgian: one prescription per product, so closer to prescriptionItem.identifier. Extension in BeModelMedicationPrescription (issue: Identifier)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.header.author[x]",
+          "display": "Author of the document.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.prescriber",
+              "display": "The person who made the prescription, and who takes the responsibility of the treatment",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). The prescriber (see also organization)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.header.date",
+          "display": "Date and time of issuance (signature) of the prescription by prescriber.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.recordedDate",
+              "display": "Time of authoring the prescription/draft in the information system",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class). Issuance (signature) vs authoring in the information system."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.header.status",
+          "display": "Status of authorisation for dispensing the prescription items. For a multiple-item prescription, this conveys the aggregate status of the entire prescription. In the case of a single-item prescription, prescriptionItem.status shall be the same as header.status.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.status",
+              "display": "Status of the prescription, this should not be status of treatment",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). Status of authorisation for dispensing."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.header.language",
+          "display": "Language in which the document is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.header.statusReason[x]",
+          "display": "Reason for the current status of prescription, for example the reason why the prescription was cancelled or changed from a previous state.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.statusReason",
+              "display": "Reason for the current status of prescription, for example the reason why the prescription was made invalid",
+              "equivalence": "equivalent",
+              "comment": "string only as CodeableConcept text."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.presentedForm",
+          "display": "A narrative easy-to-read representation of the full dataset, e.g. PDF version of a document.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No narrative form of the prescription."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.identifier",
+          "display": "Identifier for a single item on the prescription. This identifier may be linked to the prescription identifier. In the case of a multiple-line prescription, this identifier may be constructed, for example, as the prescription identifier combined with the line number.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.identifier",
+              "display": "Business identifier(s) for the prescription",
+              "equivalence": "equivalent",
+              "comment": "Extension in BeModelMedicationPrescription (issue: Identifier)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.status",
+          "display": "Status of a single item on prescription. In the case of a single-item prescription, the status of the prescription has the same meaning as the status of the item.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.status",
+              "display": "Status of the prescription, this should not be status of treatment",
+              "equivalence": "inexact",
+              "comment": "One product per prescription: the item status is the prescription status."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.statusReason[x]",
+          "display": "Reason for the current status of prescription item, for example the reason why the prescription was cancelled or why the prescription was changed from the previous status.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.statusReason",
+              "display": "Reason for the current status of prescription, for example the reason why the prescription was made invalid",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.medication",
+          "display": "Prescribed medicinal product.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.medication",
+              "display": "Prescribed product, branded, generic, virtual, extemporaneous, etc",
+              "equivalence": "equivalent",
+              "comment": "EHDSMedication -> BeModelMedication."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.indication[x]",
+          "display": "Reason for the prescription (typically diagnosis, or a procedure).",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.indication.code",
+              "display": "Reason or text for the prescription (typically diagnosis, or a procedure)",
+              "equivalence": "equivalent",
+              "comment": "Code or text."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.intendedUseType",
+          "display": "Intent of the prescription – prophylaxis, treatment, anaesthesia, etc.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No intended use type (prophylaxis, treatment) on the prescription; MedicationLine has exposure."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.periodOfUse",
+          "display": "Period over which the medicinal product is to be taken (in the case of multiple dosage schemes, this shall be the overall period of all dosages).",
+          "extension": [
+            {
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "*TODO* In the dosage (BeModelDosagingInformation), or not in the Belgian model?"
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.quantityPrescribed",
+          "display": "Overall quantity of medicinal product prescribed in this prescription item (e.g. number of packages or number of tablets). Where the total quantity cannot be determined unambiguously at issuance, the prescriber may express it on the basis of dosage instructions, validity period and number of repeats.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.dispenseRequest.quantityPerDispense",
+              "display": "Amount of medication to supply per dispense",
+              "equivalence": "inexact",
+              "comment": "Overall quantity prescribed vs quantity per dispense."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.dosageInstructions",
+          "display": "Dosage and administration instructions.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.dosage",
+              "display": "Dosaging and administration instructions",
+              "equivalence": "equivalent",
+              "comment": "EHDSDosage -> BeModelDosagingInformation; 0..1 -> 0..*."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.validityPeriod",
+          "display": "The period over which the prescription is considered valid and dispensable. validityPeriod.start is, if missing, assumed to be the date of issuance of the prescription.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.validFrom",
+              "display": "Effective date of the prescription. The prescription is not dispensable before this date. In most cases this information repeats issueDate",
+              "equivalence": "equivalent",
+              "comment": "Start of the period; 0..1 -> 1..1."
+            },
+            {
+              "code": "BeModelMedicationPrescription.validUntil",
+              "display": "The validity period end date. The prescription is not dispensable after this date.",
+              "equivalence": "equivalent",
+              "comment": "End of the period."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.substitution",
+          "display": "Whether and, if so, which type of substitution is allowed, as indicated by the prescriber, for this prescription. The legislation in the country of dispensation applies for performing a substitution.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.substitution",
+              "display": "Whether substitution is allowed, and reason",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.substitution.allowed[x]",
+          "display": "Whether and, if so, to what extent substitution is allowed.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.substitution.substitutionAllowed",
+              "display": "Substitution of the product is allowed.",
+              "equivalence": "narrower",
+              "comment": "boolean only (no CodeableConcept)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.substitution.reason[x]",
+          "display": "Reason for the substitution requirement (e.g. Biological product, Patient allergic to an excipient in alternative products).",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No substitution reason."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.numberOfRepeats",
+          "display": "Number of refills authorised – how many times the prescription item may be dispensed in addition to the original dispensation. If the element is missing, no repeats are authorised.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No number of repeats."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.minimumDispenseInterval",
+          "display": "Minimum dispensation interval. If a prescription allows for repeated dispensations, the interval between dispensations shall be stated here.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.dispenseRequest.dispenseInterval",
+              "display": "Minimum period of time between dispenses",
+              "equivalence": "equivalent",
+              "comment": "Quantity -> Duration."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.offLabel",
+          "display": "Indicates that the medicinal product is knowingly prescribed for use for an age group, dosage or route of administration not included in the authorised product information.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.offLabel",
+              "display": "Off-Label / Dosage Override",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.offLabel.isOffLabelUse",
+          "display": "Indicates whether the medicinal product is prescribed outside the terms of its marketing authorisation. The value shall be ‘true’ if the medicinal product is prescribed for off-label use and ‘false’ otherwise. Where a reason for off-label use is provided, the value shall be ‘true’.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.offLabel.isOffLabelUse",
+              "display": "Off-Label / Dosage Override",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.offLabel.reason[x]",
+          "display": "Reason or related clarification for off-label use.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.offLabel.reason",
+              "display": "Dosage Override reason",
+              "equivalence": "equivalent",
+              "comment": "string only as CodeableConcept text."
+            }
+          ]
+        },
+        {
+          "code": "EHDSMedicationPrescription.prescriptionItem.note",
+          "display": "Additional information or comments, e.g. message to the dispenser.",
+          "target": [
+            {
+              "code": "BeModelMedicationPrescription.note",
+              "display": "Additional information or comments",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

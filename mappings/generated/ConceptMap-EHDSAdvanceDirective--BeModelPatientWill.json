@@ -1,0 +1,147 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSAdvanceDirective--BeModelPatientWill",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSAdvanceDirective--BeModelPatientWill",
+  "name": "EHDSAdvanceDirectiveBeModelPatientWill",
+  "title": "EHDSAdvanceDirective to BeModelPatientWill",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.503Z",
+  "description": "Generated from mappings/EHDSAdvanceDirective--BeModelPatientWill.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSAdvanceDirective|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/patientwill/StructureDefinition/BeModelPatientWill|1.0.0",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSAdvanceDirective",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/patientwill/StructureDefinition/BeModelPatientWill",
+      "targetVersion": "1.0.0",
+      "element": [
+        {
+          "code": "EHDSAdvanceDirective.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelPatientWill.patient",
+              "display": "Is the patient's unique identifier. The unique identifier must be the patient's national patient registry number (NISS) or BIS number.",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class). patient is an Identifier in BeModelPatientWill (issue: Reference)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.header.identifier",
+          "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
+          "target": [
+            {
+              "code": "BeModelPatientWill.identifier",
+              "display": "Unique identifier",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class). 0..* -> 0..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "BeModelPatientWill.recorder",
+              "display": "Is the unique identifier of either the healthcare professional responsible for the encrypted content, or the patient encoding his or her own wishes, or a representative of the patient encoding the patient's wishes. The unique identifier must be the National Register Number (NISS) or BIS number.",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. recorder is an Identifier in BeModelPatientWill (issue: Reference)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "BeModelPatientWill.recordedDate",
+              "display": "Date of encoding of the information",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.header.status",
+          "display": "Status of the resource.",
+          "target": [
+            {
+              "code": "BeModelPatientWill.willCode.status",
+              "display": "Indicates the status of the patient's will (draft, proposes, active, ...)",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). Status of the will (draft, ...): 1..1 -> 0..1."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.category",
+          "display": "Categories of directives, such as life support, resuscitation or organ donation.",
+          "target": [
+            {
+              "code": "BeModelPatientWill.category",
+              "display": "Type of patient wishes.",
+              "equivalence": "equivalent",
+              "comment": "0..* -> 1..1 (the type of the patient wishes)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.directiveType",
+          "display": "The type of advance directive, indicating whether it applies before or after death.",
+          "extension": [
+            {
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "*TODO* Before or after death: is it part of the Belgian category, or willCode?"
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.note",
+          "display": "Textual description of the directive.",
+          "target": [
+            {
+              "code": "BeModelPatientWill.note",
+              "display": "Comments",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "EHDSAdvanceDirective.attachment",
+          "display": "Source document, such as a PDF, with the advance directive and the patient’s signature.",
+          "target": [
+            {
+              "code": "BeModelPatientWill.source[x]",
+              "display": "Enables you to attach a document",
+              "equivalence": "equivalent",
+              "comment": "EHDSAttachment -> Binary or url."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

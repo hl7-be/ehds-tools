@@ -7,7 +7,7 @@
     "kinds": ["logical", "profile"]
   },
   "belgian": {
-    "$comment": "Same list as the CareSets tool (caresets.json). Kinds: release (packageId, version 'latest' or a specific one), ci (from = a build.fhir.org address, or repo + branch, owner defaults to hl7-be), url (one StructureDefinition JSON). Optional: package (grouping label), names (only these). When the same model comes from two sources, the first one listed prevails.",
+    "$comment": "Same list as the CareSets tool (caresets.json). Kinds: release (packageId, version 'latest' or a specific one), ci (from = a build.fhir.org address, or repo + branch, owner defaults to hl7-be), url (one StructureDefinition JSON), file (path: one StructureDefinition JSON on disk, e.g. a model not published yet). Optional: package (grouping label), names (only these). When the same model comes from two sources, the first one listed prevails.",
     "kinds": ["logical", "profile"],
     "sources": [
       { "kind": "release", "packageId": "hl7.fhir.be.core-clinical", "version": "latest" },
@@ -21,13 +21,16 @@
         "kind": "ci",
         "from": "https://build.fhir.org/ig/hl7-be/patient-dossier/branches/clinical-report/en/",
         "package": "Patient Dossier"
-      }
+      },
+      { "kind": "file", "path": "models/BeModelCareSetRecord.json", "package": "CareSet common class (dummy)" }
     ]
   },
   "output": "data",
   "site": "site",
   "mappings": {
     "dir": "mappings",
-    "canonical": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap"
+    "canonical": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap",
+    "$comment": "groupers: grouping elements that are never mapped - no CSV row, not counted; elements inherited from them are groupers too",
+    "groupers": ["EHDSDataSet.header", "EHDSMedicationPrescription.prescriptionItem", "EHDSObservation.result"]
   }
 }

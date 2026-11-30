@@ -1,0 +1,168 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "EHDSDeviceUse--BeModelDeviceUseStatement",
+  "url": "https://www.ehealth.fgov.be/standards/fhir/ehds/ConceptMap/EHDSDeviceUse--BeModelDeviceUseStatement",
+  "name": "EHDSDeviceUseBeModelDeviceUseStatement",
+  "title": "EHDSDeviceUse to BeModelDeviceUseStatement",
+  "status": "draft",
+  "date": "2026-11-27T20:05:05.514Z",
+  "description": "Generated from mappings/EHDSDeviceUse--BeModelDeviceUseStatement.csv - edit the CSV and run \"ehds-tools maps\".",
+  "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSDeviceUse|0.3.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelDeviceUseStatement|1.4.0",
+  "group": [
+    {
+      "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSDeviceUse",
+      "sourceVersion": "0.3.0",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelDeviceUseStatement",
+      "targetVersion": "1.4.0",
+      "element": [
+        {
+          "code": "EHDSDeviceUse.header.subject",
+          "display": "Patient/subject information.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.patient",
+              "display": "Patient",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.header.identifier",
+          "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.identifier",
+              "display": "Identifier",
+              "equivalence": "equivalent",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.header.version",
+          "display": "Version of the resource.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "Not used in this model (0..0). The Belgian models have no record version either."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.header.author[x]",
+          "display": "Author of the resource.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.source",
+              "display": "Source",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. Belgian: source (who reported the use)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.header.date",
+          "display": "Date of finalisation/issuance of the resource.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.recordedDate",
+              "display": "Recorded Date",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.header.status",
+          "display": "Current status of the device usage, e.g. active, completed.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.status",
+              "display": "Status",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.header.language",
+          "display": "Language in which the resource is written. Language is expressed by the IETF language tag.",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "No language element in the Belgian model."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.periodOfUse",
+          "display": "The period of time during which the device was implanted in the patient or the external device was in use.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.timing[x]",
+              "display": "Timing",
+              "equivalence": "wider",
+              "comment": "timing[x] also allows a dateTime or a Timing."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.device[x]",
+          "display": "The details of the device used.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.device",
+              "display": "Device",
+              "equivalence": "inexact",
+              "comment": "CodeableConcept or EHDSDevice -> Reference only (a coded device needs a BeModelDevice)."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.bodySite",
+          "display": "Anatomical location of the device. May include laterality.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.bodySite",
+              "display": "Body Site",
+              "equivalence": "equivalent",
+              "comment": "EHDSBodyStructure -> BeModelBodySite."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.reason[x]",
+          "display": "Reason or justification for the use of the device.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.reasonCode",
+              "display": "Reason Code",
+              "equivalence": "equivalent",
+              "comment": "The coded reason."
+            },
+            {
+              "code": "BeModelDeviceUseStatement.reasonReference",
+              "display": "Reason Reference",
+              "equivalence": "equivalent",
+              "comment": "The condition, observation or procedure."
+            }
+          ]
+        },
+        {
+          "code": "EHDSDeviceUse.note",
+          "display": "Free text notes by the health professional.",
+          "target": [
+            {
+              "code": "BeModelDeviceUseStatement.note",
+              "display": "Note",
+              "equivalence": "equivalent",
+              "comment": "EHDS string 0..1 -> Annotation (text)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
