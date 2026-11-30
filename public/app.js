@@ -882,6 +882,11 @@ function stat(v, l) {
   return el('div', { class: 'stat' }, el('div', { class: 'v', text: String(v) }), el('div', { class: 'l', text: l }));
 }
 
+/** An element id that may wrap after each dot (long ids must not push the table out of the drawer). */
+function elementId(id) {
+  return el('code', { class: 'element-id' }, ...String(id).split('.').flatMap((part, i) => (i ? [el('wbr'), `.${part}`] : [part])));
+}
+
 function linesTable(c, g) {
   // every EHDS element, in model order, with its line (or "open")
   const byCode = new Map(g.lines.map((l) => [l.code, l]));
@@ -896,12 +901,12 @@ function linesTable(c, g) {
       const targets = l?.targets?.length ? l.targets : [null];
       return targets.map((t, i) =>
         el('tr', { class: `st-${l?.status ?? 'open'}` },
-          el('td', {}, i === 0 ? el('code', { text: id }) : ''),
-          el('td', {}, t?.code ? el('code', { text: t.code }) : l?.status === 'no-map' ? 'no equivalent' : '—'),
+          el('td', {}, i === 0 ? elementId(id) : ''),
+          el('td', {}, t?.code ? elementId(t.code) : l?.status === 'no-map' ? 'no equivalent' : '—'),
           el('td', { text: t?.relationship ?? '' }),
           el('td', { class: 'remark', text: t?.comment ?? (i === 0 ? l?.openComment : null) ?? '' })));
     });
-    const extra = g.unknownElements.map((code) => el('tr', { class: 'st-open' }, el('td', {}, el('code', { text: code })), el('td', { colspan: 3, text: 'not in the EHDS model any more' })));
+    const extra = g.unknownElements.map((code) => el('tr', { class: 'st-open' }, el('td', {}, elementId(code)), el('td', { colspan: 3, text: 'not in the EHDS model any more' })));
     setChildren(host, el('table', { class: 'lines-table' },
       el('thead', {}, el('tr', {}, ...['EHDS element', 'Belgian element', 'Relationship', 'Remark'].map((h) => el('th', { class: 'no-sort', text: h })))),
       el('tbody', {}, ...rows.flat(), ...extra)));

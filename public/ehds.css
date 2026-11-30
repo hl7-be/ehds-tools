@@ -383,7 +383,11 @@ details.table-view summary {
   color: var(--muted);
 }
 
-/* mapping lines: room for the remark */
+/* mapping lines: element ids wrap after a dot (see elementId), so the table fits the drawer */
+.lines-table code.element-id {
+  overflow-wrap: break-word;
+}
+
 .lines-table td.remark {
-  min-width: 260px;
+  min-width: 200px;
 }
