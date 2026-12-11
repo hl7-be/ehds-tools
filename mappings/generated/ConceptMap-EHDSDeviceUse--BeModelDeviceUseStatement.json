@@ -5,7 +5,7 @@
   "name": "EHDSDeviceUseBeModelDeviceUseStatement",
   "title": "EHDSDeviceUse to BeModelDeviceUseStatement",
   "status": "draft",
-  "date": "2026-11-27T20:05:05.514Z",
+  "date": "2026-12-11T22:45:41.673Z",
   "description": "Generated from mappings/EHDSDeviceUse--BeModelDeviceUseStatement.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSDeviceUse|0.3.0",
   "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelDeviceUseStatement|1.4.0",
@@ -104,7 +104,7 @@
               "code": "BeModelDeviceUseStatement.timing[x]",
               "display": "Timing",
               "equivalence": "wider",
-              "comment": "timing[x] also allows a dateTime or a Timing."
+              "comment": "timing[x] also allows a dateTime or a Timing. BE review: does not fully match."
             }
           ]
         },
