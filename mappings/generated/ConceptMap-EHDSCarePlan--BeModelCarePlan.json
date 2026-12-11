@@ -5,7 +5,7 @@
   "name": "EHDSCarePlanBeModelCarePlan",
   "title": "EHDSCarePlan to BeModelCarePlan",
   "status": "draft",
-  "date": "2026-11-27T20:05:05.508Z",
+  "date": "2026-12-11T22:45:41.665Z",
   "description": "Generated from mappings/EHDSCarePlan--BeModelCarePlan.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSCarePlan|0.3.0",
   "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/patient-care/StructureDefinition/BeModelCarePlan|1.1.0",
@@ -65,10 +65,10 @@
         {
           "code": "EHDSCarePlan.header.date",
           "display": "Date of finalisation/issuance of the resource.",
-          "target": [
+          "extension": [
             {
-              "equivalence": "unmatched",
-              "comment": "No record date in the Belgian model."
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "CareSet: RecordedDate 1..1, not yet in BeModelCarePlan 1.1.0."
             }
           ]
         },
@@ -130,10 +130,10 @@
         {
           "code": "EHDSCarePlan.conditionAddressed[x]",
           "display": "Conditions, problems, concerns, diagnoses, etc. whose management, mitigation or management and mitigation are handled by this plan.",
-          "target": [
+          "extension": [
             {
-              "equivalence": "unmatched",
-              "comment": "No conditions addressed in BeModelCarePlan."
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "CareSet: Addresses 0..*, not yet in BeModelCarePlan 1.1.0."
             }
           ]
         },
@@ -143,7 +143,7 @@
           "extension": [
             {
               "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
-              "valueString": "*TODO* No activity in BeModelCarePlan - are activities BeModelTask?"
+              "valueString": "CareSet: Activity 0..*, not yet in BeModelCarePlan 1.1.0."
             }
           ]
         },

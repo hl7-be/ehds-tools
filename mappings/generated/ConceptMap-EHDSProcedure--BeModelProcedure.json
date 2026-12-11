@@ -5,7 +5,7 @@
   "name": "EHDSProcedureBeModelProcedure",
   "title": "EHDSProcedure to BeModelProcedure",
   "status": "draft",
-  "date": "2026-11-27T20:05:05.528Z",
+  "date": "2026-12-11T22:45:41.688Z",
   "description": "Generated from mappings/EHDSProcedure--BeModelProcedure.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSProcedure|0.3.0",
   "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelProcedure|1.4.0",
@@ -115,7 +115,7 @@
               "code": "BeModelProcedure.performedDate[x]",
               "display": "Date or period when the procedure was actually performed",
               "equivalence": "equivalent",
-              "comment": "0..1 -> 1..1."
+              "comment": "0..1 -> 1..1. BE review, to EHDS: should it be mandatory, as for Observation (alignment)?"
             }
           ]
         },

@@ -82,7 +82,7 @@ is what is exchanged. [compositions.json](compositions.json) gives every EHDS mo
 |---|---|
 | **Focus** | the `focus` models of a composition, e.g. `EHDSPatientSummary`, `EHDSMedicationPrescription`, `EHDSMedicationDispense` |
 | **Section** | the first-level sections of a focus model: `"sections": "auto"` reads its `Section: ...` elements and the models in them (Alerts → `EHDSAlert`, Medical problems → `EHDSCondition`, ...); or list them, `["EHDSX", { "title": "...", "models": [...] }]` |
-| **Component** | listed in `components`: building blocks such as `EHDSHumanName`, `EHDSAddress` - hidden on the Models tab by default |
+| **Component** | listed in `components`: building blocks such as `EHDSHumanName`, `EHDSAddress` - listed after the supporting models on the Models tab |
 | **Supporting** | every other EHDS model |
 
 `tags` adds free tags per model (EHDS or Belgian name), shown as `#tag` and searchable on the

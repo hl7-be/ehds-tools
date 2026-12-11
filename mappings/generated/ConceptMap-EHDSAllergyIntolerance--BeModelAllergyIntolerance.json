@@ -5,7 +5,7 @@
   "name": "EHDSAllergyIntoleranceBeModelAllergyIntolerance",
   "title": "EHDSAllergyIntolerance to BeModelAllergyIntolerance",
   "status": "draft",
-  "date": "2026-11-27T20:05:05.506Z",
+  "date": "2026-12-11T22:45:41.663Z",
   "description": "Generated from mappings/EHDSAllergyIntolerance--BeModelAllergyIntolerance.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSAllergyIntolerance|0.3.0",
   "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/allergy/StructureDefinition/be-model-allergyintolerance|1.2.1",
@@ -31,10 +31,10 @@
         {
           "code": "EHDSAllergyIntolerance.header.identifier",
           "display": "Business identifier for the object, unique within its system. Supporting disambiguation between different contexts (systems/countries).",
-          "target": [
+          "extension": [
             {
-              "equivalence": "unmatched",
-              "comment": "No identifier yet - to be added (identifier 0..*)."
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "CareSet: Identifier 1..1 (review: OK), not yet in BeModelAllergyIntolerance 1.2.1."
             }
           ]
         },
@@ -80,7 +80,7 @@
               "code": "be-model-allergyintolerance.status.clinicalStatus",
               "display": "The status of the allergy - if it is active or resolved",
               "equivalence": "equivalent",
-              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class)."
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). BE review: to align with the other CareSets."
             }
           ]
         },
@@ -90,7 +90,7 @@
           "target": [
             {
               "equivalence": "unmatched",
-              "comment": "No language element in the Belgian model."
+              "comment": "No language element in the Belgian model. BE review: included technically."
             }
           ]
         },
@@ -134,7 +134,7 @@
           "target": [
             {
               "equivalence": "unmatched",
-              "comment": "No criticality in BeModelAllergyIntolerance."
+              "comment": "No criticality in BeModelAllergyIntolerance. BE review: not relevant (international experts)."
             }
           ]
         },
@@ -156,7 +156,7 @@
           "target": [
             {
               "equivalence": "unmatched",
-              "comment": "Only per reaction (reactions.onset)."
+              "comment": "Only per reaction (reactions.onset). BE review: see recordedDate."
             }
           ]
         },
@@ -166,7 +166,7 @@
           "target": [
             {
               "equivalence": "unmatched",
-              "comment": "No end or resolution date; status.clinicalStatus tells whether it is resolved."
+              "comment": "No end or resolution date; status.clinicalStatus tells whether it is resolved. BE review: see status inactive + recordedDate."
             }
           ]
         },
@@ -187,7 +187,7 @@
           "target": [
             {
               "equivalence": "unmatched",
-              "comment": "No substance per reaction; the allergen is in code."
+              "comment": "No substance per reaction; the allergen is in code. BE review: same as code."
             }
           ]
         },
@@ -199,7 +199,7 @@
               "code": "be-model-allergyintolerance.reactions.manifestation",
               "display": "How the reaction manifested itself",
               "equivalence": "equivalent",
-              "comment": "0..* -> 1..1."
+              "comment": "0..* -> 1..1. BE review, to EHDS: what does a reaction without a manifestation (0..*) mean?"
             }
           ]
         },

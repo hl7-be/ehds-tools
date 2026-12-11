@@ -6,7 +6,7 @@ EHDSDeviceUse.header.author[x],Author of the resource.,inexact,BeModelDeviceUseS
 EHDSDeviceUse.header.date,Date of finalisation/issuance of the resource.,inexact,BeModelDeviceUseStatement.recordedDate,Recorded Date,As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class).
 EHDSDeviceUse.header.status,"Current status of the device usage, e.g. active, completed.",inexact,BeModelDeviceUseStatement.status,Status,"As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
 EHDSDeviceUse.header.language,Language in which the resource is written. Language is expressed by the IETF language tag.,unmatched,,,No language element in the Belgian model.
-EHDSDeviceUse.periodOfUse,The period of time during which the device was implanted in the patient or the external device was in use.,wider,BeModelDeviceUseStatement.timing[x],Timing,timing[x] also allows a dateTime or a Timing.
+EHDSDeviceUse.periodOfUse,The period of time during which the device was implanted in the patient or the external device was in use.,wider,BeModelDeviceUseStatement.timing[x],Timing,timing[x] also allows a dateTime or a Timing. BE review: does not fully match.
 EHDSDeviceUse.device[x],The details of the device used.,inexact,BeModelDeviceUseStatement.device,Device,CodeableConcept or EHDSDevice -> Reference only (a coded device needs a BeModelDevice).
 EHDSDeviceUse.bodySite,Anatomical location of the device. May include laterality.,equivalent,BeModelDeviceUseStatement.bodySite,Body Site,EHDSBodyStructure -> BeModelBodySite.
 EHDSDeviceUse.reason[x],Reason or justification for the use of the device.,equivalent,BeModelDeviceUseStatement.reasonCode,Reason Code,The coded reason.

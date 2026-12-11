@@ -5,7 +5,7 @@
   "name": "EHDSConditionBeModelProblem",
   "title": "EHDSCondition to BeModelProblem",
   "status": "draft",
-  "date": "2026-11-27T20:05:05.510Z",
+  "date": "2026-12-11T22:45:41.667Z",
   "description": "Generated from mappings/EHDSCondition--BeModelProblem.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSCondition|0.3.0",
   "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelProblem|1.4.0",
@@ -171,7 +171,7 @@
               "code": "BeModelProblem.bodySite",
               "display": "Body Site",
               "equivalence": "equivalent",
-              "comment": "EHDSBodyStructure -> BeModelBodySite (location, laterality, topography)."
+              "comment": "EHDSBodyStructure -> BeModelBodySite (location, laterality, topography). BE review: to change to 0..* in the Belgian model."
             }
           ]
         },
