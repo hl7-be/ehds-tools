@@ -25,7 +25,7 @@ const ui = {
   search: '',
   sides: new Set(['ehds', 'be']),
   kinds: new Set(['logical']),
-  tiers: new Set(['focus', 'section', 'supporting', 'unplaced']), // components hidden by default
+  tiers: new Set(['focus', 'section', 'supporting', 'component', 'unplaced']), // all roles shown by default
   groupBy: 'composition',
   layout: 'table',
   diagram: 'modelgram',

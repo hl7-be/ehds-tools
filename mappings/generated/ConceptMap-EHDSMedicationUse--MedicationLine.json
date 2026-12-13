@@ -5,7 +5,7 @@
   "name": "EHDSMedicationUseMedicationLine",
   "title": "EHDSMedicationUse to MedicationLine",
   "status": "draft",
-  "date": "2026-11-27T20:05:05.523Z",
+  "date": "2026-12-11T22:45:41.683Z",
   "description": "Generated from mappings/EHDSMedicationUse--MedicationLine.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSMedicationUse|0.3.0",
   "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BeModelMedicationLine|1.1.1",
@@ -104,7 +104,7 @@
               "code": "BeModelMedicationLine.medication.product",
               "display": "Product reference, identifier or name",
               "equivalence": "equivalent",
-              "comment": "EHDSMedication -> BeModelMedication."
+              "comment": "EHDSMedication -> BeModelMedication. BE review: included in the CareSet."
             }
           ]
         },
@@ -128,7 +128,7 @@
               "code": "BeModelMedicationLine.dosage",
               "display": "Structured Dosage",
               "equivalence": "equivalent",
-              "comment": "EHDSDosage -> BeModelDosagingInformation; 1..1 -> 0..*."
+              "comment": "EHDSDosage -> BeModelDosagingInformation; 1..1 -> 0..*. BE review: CareSet DosageInstruction 0..1. BE review, to EHDS: a dosage is not always possible, dosageInstructions should be 0..1; sequence, rate, frequency and the as-needed indicator need to be specified."
             }
           ]
         },
@@ -150,7 +150,7 @@
           "target": [
             {
               "equivalence": "unmatched",
-              "comment": "No link to the prescriptions, dispensations or administrations."
+              "comment": "No link to the prescriptions, dispensations or administrations. BE review: the sources used to build the medication schema - to add to the CareSet?"
             }
           ]
         },

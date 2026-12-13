@@ -5,7 +5,7 @@
   "name": "EHDSObservationBeModelClinicalObservation",
   "title": "EHDSObservation to BeModelClinicalObservation",
   "status": "draft",
-  "date": "2026-11-30T09:24:24.437Z",
+  "date": "2026-12-11T22:45:41.686Z",
   "description": "Generated from mappings/EHDSObservation--BeModelClinicalObservation.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSObservation|0.3.0",
   "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/core-clinical/StructureDefinition/BeModelClinicalObservation|1.4.0",
@@ -36,7 +36,7 @@
               "code": "BeModelClinicalObservation.identifier",
               "display": "Unique identifier for the observation",
               "equivalence": "equivalent",
-              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class)."
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.identifier (common class). BE review: CareSet 1..*, EHDS 0..*: compatible."
             }
           ]
         },
@@ -58,7 +58,7 @@
               "code": "BeModelClinicalObservation.recorder",
               "display": "Person, organisation or device that recorded the observation",
               "equivalence": "inexact",
-              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class)."
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). BE review: CareSet: professional (NISS), organisation (BCSS) or device, as in EHDS; CareSet 1..1 vs EHDS 0..*: compatible."
             }
           ]
         },
@@ -70,7 +70,7 @@
               "code": "BeModelClinicalObservation.recordedDate",
               "display": "Date when the observation was recorded",
               "equivalence": "inexact",
-              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class). BE review: CareSet: date of last change (FHIR issued); EHDS: date of finalisation/issuance - close in meaning; CareSet mandatory, EHDS 0..1."
             }
           ]
         },
@@ -82,7 +82,7 @@
               "code": "BeModelClinicalObservation.status",
               "display": "The status of the result value.",
               "equivalence": "inexact",
-              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ."
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). EHDS CodeableConcept, Belgian code; the value sets differ. BE review: CareSet limited to final and entered-in-error (business rule); HL7 Observation Status binding on both sides."
             }
           ]
         },
@@ -102,7 +102,7 @@
           "target": [
             {
               "equivalence": "unmatched",
-              "comment": "No direct subject: a Belgian observation is always about the patient."
+              "comment": "No direct subject: a Belgian observation is always about the patient. BE review: no CareSet equivalent (direct subject other than the patient, e.g. an implanted device)."
             }
           ]
         },
@@ -113,7 +113,8 @@
             {
               "code": "BeModelClinicalObservation.observationDate[x]",
               "display": "Date or period of the observation",
-              "equivalence": "equivalent"
+              "equivalence": "equivalent",
+              "comment": "BE review, to EHDS: distinguish when the observation took place from when it was recorded; the Belgian model makes the observation date or period mandatory (1..1 in BeModelClinicalObservation 1.4.0). Same types (dateTime or Period)."
             }
           ]
         },
@@ -124,7 +125,8 @@
             {
               "code": "BeModelClinicalObservation.code",
               "display": "Describes what was observed. Sometimes this is called the observation 'name'",
-              "equivalence": "equivalent"
+              "equivalence": "equivalent",
+              "comment": "BE review: LOINC (vital signs) and SNOMED CT (symptoms, findings): covered by the EHDS binding (SNOMED GPS, LOINC, NPU), provided the SNOMED codes are in the GPS."
             }
           ]
         },
@@ -141,10 +143,10 @@
         {
           "code": "EHDSObservation.method",
           "display": "Observation method (measurement principle) to obtain the result.",
-          "target": [
+          "extension": [
             {
-              "equivalence": "unmatched",
-              "comment": "No method in BeModelClinicalObservation."
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "CareSet: Observation Method 0..1 (no value set; EHDS: SNOMED GPS), not yet in BeModelClinicalObservation 1.4.0."
             }
           ]
         },
@@ -166,7 +168,8 @@
             {
               "code": "BeModelClinicalObservation.request",
               "display": "The request that this observation is fulfilling",
-              "equivalence": "equivalent"
+              "equivalence": "equivalent",
+              "comment": "BE review: CareSet: identifier of the request (e.g. referral prescription); EHDS: EHDSServiceRequest."
             }
           ]
         },
@@ -178,7 +181,7 @@
               "code": "BeModelClinicalObservation.performer",
               "display": "The professional that performed the observation",
               "equivalence": "equivalent",
-              "comment": "0..* -> 0..1."
+              "comment": "0..* -> 0..1. BE review: CareSet limited to the health professional (NISS); EHDS also allows organisation, patient, related person (useful for symptoms reported by the patient)."
             }
           ]
         },
@@ -190,7 +193,7 @@
               "code": "BeModelClinicalObservation.bodySite",
               "display": "The site on the subject's body where the observation was made (i.e. the target site)",
               "equivalence": "equivalent",
-              "comment": "EHDSBodyStructure -> BeModelBodySite."
+              "comment": "EHDSBodyStructure -> BeModelBodySite. BE review: the 3 CareSet elements (BodyLocation, BodyLaterality, BodyTopography; flat: FHIR bodySite + 2 extensions) match EHDSBodyStructure location, laterality, locationQualifier; EHDSBodyStructure morphology and description have no CareSet equivalent."
             }
           ]
         },
@@ -202,7 +205,7 @@
               "code": "BeModelClinicalObservation.value[x]",
               "display": "The value of the observation - typically a code, an amount or a date",
               "equivalence": "equivalent",
-              "comment": "value[x] also allows boolean, integer, time, dateTime, Period."
+              "comment": "value[x] also allows boolean, integer, time, dateTime, Period. BE review: CareSet: code, number or date; EHDS value[x] has no date. UCUM on both sides."
             }
           ]
         },
@@ -212,7 +215,7 @@
           "target": [
             {
               "equivalence": "unmatched",
-              "comment": "No measurement uncertainty."
+              "comment": "No measurement uncertainty. BE review: the CareSet certainty value set (VS_Obs_Certitude: sure/probable/unknown) is clinical certainty, not measurement uncertainty."
             }
           ]
         },
@@ -253,7 +256,8 @@
             {
               "code": "BeModelClinicalObservation.referenceRange",
               "display": "Guidance on how to interpret the value by comparison to a normal or recommended range",
-              "equivalence": "equivalent"
+              "equivalence": "equivalent",
+              "comment": "BE review: CareSet: to be specified according to the needs of the project."
             }
           ]
         },
@@ -264,7 +268,8 @@
             {
               "code": "BeModelClinicalObservation.referenceRange.low",
               "display": "Low Range, if relevant",
-              "equivalence": "equivalent"
+              "equivalence": "equivalent",
+              "comment": "BE review: Quantity + UCUM on both sides; cardinality not given in the CareSet."
             }
           ]
         },
@@ -275,7 +280,8 @@
             {
               "code": "BeModelClinicalObservation.referenceRange.high",
               "display": "High Range, if relevant",
-              "equivalence": "equivalent"
+              "equivalence": "equivalent",
+              "comment": "BE review: Quantity + UCUM on both sides; cardinality not given in the CareSet."
             }
           ]
         },
@@ -336,7 +342,8 @@
             {
               "code": "BeModelClinicalObservation.interpretation",
               "display": "A categorical assessment of an observation value",
-              "equivalence": "equivalent"
+              "equivalence": "equivalent",
+              "comment": "BE review: CareSet 0..1 within EHDS 0..*; bindings differ: CareSet HL7 ObservationInterpretation (VS_Obs_Interpretation), EHDS SNOMED GPS."
             }
           ]
         },
@@ -348,7 +355,7 @@
               "code": "BeModelClinicalObservation.note",
               "display": "Comments about the observation or the results",
               "equivalence": "equivalent",
-              "comment": "EHDS string 0..1 -> Annotation (text)."
+              "comment": "EHDS string 0..1 -> Annotation (text). BE review: CareSet 0..* wider than EHDS 0..1: several CareSet notes must be merged."
             }
           ]
         },
@@ -360,17 +367,17 @@
               "code": "BeModelClinicalObservation.member",
               "display": "Other observations that are part of this observation",
               "equivalence": "inexact",
-              "comment": "No components: the Belgian model groups member observations instead."
+              "comment": "No components: the Belgian model groups member observations instead. BE review: CareSet business rule: components discouraged, the only exception is blood pressure; with hasMember no component is needed; business rules needed. BE review, to EHDS: EHDSObservation is too generic - business rules must say when to use components or linked observations (hasMember); we advise not to use component at European level."
             }
           ]
         },
         {
           "code": "EHDSObservation.component.type",
           "display": "Type of the component observation.",
-          "target": [
+          "extension": [
             {
-              "equivalence": "unmatched",
-              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "CareSet: Component.Code 0..* (LOINC 8480-6 / 8462-4, blood pressure; it carries the repetition of the component), not in BeModelClinicalObservation 1.4.0."
             }
           ]
         },
@@ -397,10 +404,10 @@
         {
           "code": "EHDSObservation.component.result.value[x]",
           "display": "Value of the observation result, expressed in a data type appropriate to the observation.",
-          "target": [
+          "extension": [
             {
-              "equivalence": "unmatched",
-              "comment": "No components: as a member observation (member), with its own code, value and reference range."
+              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
+              "valueString": "CareSet: Component.Value 0..1, not in BeModelClinicalObservation 1.4.0."
             }
           ]
         },

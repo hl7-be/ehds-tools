@@ -5,7 +5,7 @@
   "name": "EHDSDataSetBeModelCareSetRecord",
   "title": "EHDSDataSet to BeModelCareSetRecord",
   "status": "draft",
-  "date": "2026-11-27T20:05:05.512Z",
+  "date": "2026-12-11T22:45:41.670Z",
   "description": "Generated from mappings/EHDSDataSet--BeModelCareSetRecord.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSDataSet|0.3.0",
   "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/ehds/StructureDefinition/BeModelCareSetRecord|0.0.1",
@@ -57,7 +57,7 @@
               "code": "BeModelCareSetRecord.recorder",
               "display": "Who recorded the information",
               "equivalence": "inexact",
-              "comment": "EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. 0..* -> 0..1; a device cannot be the recorder."
+              "comment": "EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. 0..* -> 0..1; a device cannot be the recorder. BE review, to EHDS: in Belgium the author is responsible for the content, so it cannot be a device, nor several authors."
             }
           ]
         },
