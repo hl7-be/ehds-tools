@@ -3,3 +3,6 @@ data/
 .cache/
 site/
 vendor/
+# review input files (Word, Excel): never committed
+*.docx
+*.xlsx
