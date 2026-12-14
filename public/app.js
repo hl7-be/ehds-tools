@@ -673,7 +673,7 @@ function mappingsOfModel(m, c) {
   return el('div', {},
     el('h3', { class: 'section-head', text: 'Mappings' }),
     rows.length
-      ? mappingTable(rows)
+      ? mappingTableCompact(rows)
       : el('p', { class: 'muted', text: m.side === 'ehds' ? 'No mapping to a Belgian model yet.' : 'No EHDS model is mapped to this model yet.' }));
 }
 
@@ -809,6 +809,20 @@ function mappingTable(rows) {
       el('td', {}, el('button', { class: 'btn btn-sm', text: 'Open', onclick: () => openMapping(c.key, g.conceptMap.id) })));
   });
   return el('table', {}, el('thead', {}, head), el('tbody', {}, ...body));
+}
+
+/** The mappings of one model, narrow enough for the drawer: the Open button first, counts in the progress tooltip. */
+function mappingTableCompact(rows) {
+  const head = el('tr', {}, ...['', 'EHDS model', 'Belgian model', 'Progress', 'Model changed'].map((h) => el('th', { class: 'no-sort', text: h })));
+  const body = rows.filter(({ mapping: g }) => g).map(({ model: c, mapping: g }) =>
+    el('tr', {},
+      el('td', {}, el('button', { class: 'btn btn-sm', text: 'Open', onclick: () => openMapping(c.key, g.conceptMap.id) })),
+      el('td', {}, el('a', { href: `#model/${encodeURIComponent(c.key)}`, text: c.id })),
+      el('td', {}, g.targetKey ? el('a', { href: `#model/${encodeURIComponent(g.targetKey)}`, text: g.targetName }) : el('span', { title: g.target, text: `${g.targetName} (not fetched)` })),
+      el('td', { title: `${g.counts.mapped} mapped, ${g.counts.noMap} no equivalent, ${g.counts.open} open, ${g.remarks.length} remarks` },
+        el('span', { class: 'map-cell' }, progressBar(g.counts, c.elementCount), `${pct(g.counts.mapped + g.counts.noMap, c.elementCount)}%`)),
+      el('td', { class: 'map-cell', title: changesText(g.changes), text: g.changes.length ? g.changes.map((x) => (x.side === 'ehds' ? 'EHDS' : 'BE')).join(', ') : '' })));
+  return el('div', { class: 'table-scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...body)));
 }
 
 const scopeGroup = () => (['all', 'core', 'supporting', 'component'].includes(ui.mapComposition) ? null : ui.mapComposition);
