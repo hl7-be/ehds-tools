@@ -396,3 +396,8 @@ details.table-view summary {
   background: #f7f9fb;
   font-style: italic;
 }
+
+/* a table that may be wider than the drawer scrolls inside it instead of pushing past its edge */
+.table-scroll {
+  overflow-x: auto;
+}

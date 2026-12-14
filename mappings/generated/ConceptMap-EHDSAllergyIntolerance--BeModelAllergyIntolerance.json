@@ -5,23 +5,23 @@
   "name": "EHDSAllergyIntoleranceBeModelAllergyIntolerance",
   "title": "EHDSAllergyIntolerance to BeModelAllergyIntolerance",
   "status": "draft",
-  "date": "2026-12-11T22:45:41.663Z",
+  "date": "2026-12-13T11:26:37.409Z",
   "description": "Generated from mappings/EHDSAllergyIntolerance--BeModelAllergyIntolerance.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSAllergyIntolerance|0.3.0",
-  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/allergy/StructureDefinition/be-model-allergyintolerance|1.2.1",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/allergy/StructureDefinition/BeModelAllergyIntolerance|1.3.0",
   "group": [
     {
       "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSAllergyIntolerance",
       "sourceVersion": "0.3.0",
-      "target": "https://www.ehealth.fgov.be/standards/fhir/allergy/StructureDefinition/be-model-allergyintolerance",
-      "targetVersion": "1.2.1",
+      "target": "https://www.ehealth.fgov.be/standards/fhir/allergy/StructureDefinition/BeModelAllergyIntolerance",
+      "targetVersion": "1.3.0",
       "element": [
         {
           "code": "EHDSAllergyIntolerance.header.subject",
           "display": "Patient/subject information.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.patient",
+              "code": "BeModelAllergyIntolerance.patient",
               "display": "The person that has the allergy",
               "equivalence": "equivalent",
               "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
@@ -34,7 +34,7 @@
           "extension": [
             {
               "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
-              "valueString": "CareSet: Identifier 1..1 (review: OK), not yet in BeModelAllergyIntolerance 1.2.1."
+              "valueString": "CareSet: Identifier 1..1 (review: OK), not yet in BeModelAllergyIntolerance 1.3.0."
             }
           ]
         },
@@ -53,7 +53,7 @@
           "display": "Author of the resource.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.recorder",
+              "code": "BeModelAllergyIntolerance.recorder",
               "display": "Who recorded the allergy",
               "equivalence": "inexact",
               "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recorder (common class). EHDS author 0..* (professional, organisation or device) is who authored the information; the Belgian recorder is who recorded it. See also asserter."
@@ -65,7 +65,7 @@
           "display": "Date of finalisation/issuance of the resource.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.recordedDate",
+              "code": "BeModelAllergyIntolerance.recordedDate",
               "display": "when the allergy/intolerance was recorded",
               "equivalence": "inexact",
               "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class)."
@@ -77,7 +77,7 @@
           "display": "Current status of the allergy or intolerance, for example whether it is active, inactive or resolved.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.status.clinicalStatus",
+              "code": "BeModelAllergyIntolerance.status.clinicalStatus",
               "display": "The status of the allergy - if it is active or resolved",
               "equivalence": "equivalent",
               "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.status (common class). BE review: to align with the other CareSets."
@@ -99,7 +99,7 @@
           "display": "Type of propensity (indicating allergy or intolerance). The type element may be omitted from the resource when there is insufficient information to classify the reaction as either an allergy or an intolerance.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.type",
+              "code": "BeModelAllergyIntolerance.type",
               "display": "The Type - whether it is an allergy or intolerance",
               "equivalence": "equivalent",
               "comment": "CodeableConcept -> code (allergy | intolerance)."
@@ -111,7 +111,7 @@
           "display": "Code that identifies the substance, pharmaceutical product or group of medications the person is allergic or intolerant to.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.code",
+              "code": "BeModelAllergyIntolerance.code",
               "display": "The substance that the person is allergic to",
               "equivalence": "equivalent"
             }
@@ -122,7 +122,7 @@
           "display": "Free text notes by the health professional.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.note",
+              "code": "BeModelAllergyIntolerance.note",
               "display": "Additional text note about the allergy or intolerance",
               "equivalence": "equivalent"
             }
@@ -143,7 +143,7 @@
           "display": "Assertion about the certainty associated with a propensity, or potential risk, of a reaction to the identified substance. Evidence of condition (diagnostic, clinical or both).",
           "target": [
             {
-              "code": "be-model-allergyintolerance.status.verificationStatus",
+              "code": "BeModelAllergyIntolerance.status.verificationStatus",
               "display": "The verification status of the allergy - if it is confirmed or suspected or refuted",
               "equivalence": "inexact",
               "comment": "Certainty of the propensity vs verification status; 0..1 -> 1..1."
@@ -175,7 +175,7 @@
           "display": "Adverse reaction events linked to exposure to substance.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.reactions",
+              "code": "BeModelAllergyIntolerance.reactions",
               "display": "known past reactions to the allergen",
               "equivalence": "equivalent"
             }
@@ -196,7 +196,7 @@
           "display": "Description of the clinical manifestation of the allergic reaction.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.reactions.manifestation",
+              "code": "BeModelAllergyIntolerance.reactions.manifestation",
               "display": "How the reaction manifested itself",
               "equivalence": "equivalent",
               "comment": "0..* -> 1..1. BE review, to EHDS: what does a reaction without a manifestation (0..*) mean?"
@@ -218,7 +218,7 @@
           "display": "Date and time of the onset of the reaction.",
           "target": [
             {
-              "code": "be-model-allergyintolerance.reactions.onset",
+              "code": "BeModelAllergyIntolerance.reactions.onset",
               "display": "Manifestation date",
               "equivalence": "equivalent"
             }

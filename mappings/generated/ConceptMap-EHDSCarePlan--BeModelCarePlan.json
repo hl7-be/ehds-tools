@@ -5,26 +5,26 @@
   "name": "EHDSCarePlanBeModelCarePlan",
   "title": "EHDSCarePlan to BeModelCarePlan",
   "status": "draft",
-  "date": "2026-12-11T22:45:41.665Z",
+  "date": "2026-12-13T11:26:26.957Z",
   "description": "Generated from mappings/EHDSCarePlan--BeModelCarePlan.csv - edit the CSV and run \"ehds-tools maps\".",
   "sourceCanonical": "http://ehds.eu/fhir/models/StructureDefinition/EHDSCarePlan|0.3.0",
-  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/patient-care/StructureDefinition/BeModelCarePlan|1.1.0",
+  "targetCanonical": "https://www.ehealth.fgov.be/standards/fhir/patient-care/StructureDefinition/BeModelCarePlan|1.2.0",
   "group": [
     {
       "source": "http://ehds.eu/fhir/models/StructureDefinition/EHDSCarePlan",
       "sourceVersion": "0.3.0",
       "target": "https://www.ehealth.fgov.be/standards/fhir/patient-care/StructureDefinition/BeModelCarePlan",
-      "targetVersion": "1.1.0",
+      "targetVersion": "1.2.0",
       "element": [
         {
           "code": "EHDSCarePlan.header.subject",
           "display": "Patient/subject information.",
           "target": [
             {
-              "code": "BeModelCarePlan.subject",
-              "display": "Who care plan is for",
+              "code": "BeModelCarePlan.patient",
+              "display": "The person who is the subject of the care referenced in this CareSet",
               "equivalence": "equivalent",
-              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class). 1..1 -> 0..1; named subject in BeModelCarePlan."
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.patient (common class)."
             }
           ]
         },
@@ -65,10 +65,12 @@
         {
           "code": "EHDSCarePlan.header.date",
           "display": "Date of finalisation/issuance of the resource.",
-          "extension": [
+          "target": [
             {
-              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
-              "valueString": "CareSet: RecordedDate 1..1, not yet in BeModelCarePlan 1.1.0."
+              "code": "BeModelCarePlan.recordedDate",
+              "display": "Recording date by the author or recorder (date of last update)",
+              "equivalence": "inexact",
+              "comment": "As EHDSDataSet.header -> BeModelCareSetRecord.recordedDate (common class). EHDS: date of finalisation/issuance; Belgian: date of last update. 0..1 -> 1..1."
             }
           ]
         },
@@ -99,8 +101,8 @@
           "display": "Human-friendly name for the care plan.",
           "target": [
             {
-              "code": "BeModelCarePlan.name",
-              "display": "Human-readable name for the care plan",
+              "code": "BeModelCarePlan.title",
+              "display": "Title of the care plan",
               "equivalence": "equivalent"
             }
           ]
@@ -130,20 +132,24 @@
         {
           "code": "EHDSCarePlan.conditionAddressed[x]",
           "display": "Conditions, problems, concerns, diagnoses, etc. whose management, mitigation or management and mitigation are handled by this plan.",
-          "extension": [
+          "target": [
             {
-              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
-              "valueString": "CareSet: Addresses 0..*, not yet in BeModelCarePlan 1.1.0."
+              "code": "BeModelCarePlan.addresses",
+              "display": "The condition/problem for which this CareSet was set up",
+              "equivalence": "inexact",
+              "comment": "EHDS: a code or an EHDSCondition; Belgian: a reference to the condition/problem only."
             }
           ]
         },
         {
           "code": "EHDSCarePlan.activity[x]",
           "display": "The details of the proposed activity represented in a specific resource.",
-          "extension": [
+          "target": [
             {
-              "url": "https://github.com/hl7-be/ehds-tools/StructureDefinition/open-line-comment",
-              "valueString": "CareSet: Activity 0..*, not yet in BeModelCarePlan 1.1.0."
+              "code": "BeModelCarePlan.activity",
+              "display": "Actions planned or performed within this CareSet",
+              "equivalence": "inexact",
+              "comment": "EHDS: a code or text; Belgian: a reference to the planned or performed action."
             }
           ]
         },
